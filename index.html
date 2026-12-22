@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fa">
+<meta name="format-detection" content="telephone=no">
+<title>毛概在线题库 · 毛泽东思想和中国特色社会主义理论体系概论</title>
+<style>
+/* ================= 设计令牌 ================= */
+:root{
+  --bg:#f4f6fa; --bg2:#eef2f8; --card:#ffffff; --card2:#f8fafc;
+  --text:#1d2433; --sub:#68738a; --line:#e3e8f0; --line2:#eef1f6;
+  --primary:#2563eb; --primary-d:#1d4ed8; --primary-weak:#eaf1ff;
+  --ok:#15803d; --ok-bg:#e9f9ef; --ok-line:#7bd39b;
+  --bad:#cf2229; --bad-bg:#fdeced; --bad-line:#f3a3a6;
+  --warn:#b45309; --warn-bg:#fef4e6;
+  --star:#f0a500;
+  --shadow:0 1px 2px rgba(20,32,60,.05),0 4px 16px rgba(20,32,60,.04);
+  --r:14px;
+}
+html[data-theme="dark"]{
+  --bg:#0e1319; --bg2:#121922; --card:#161d26; --card2:#1b232e;
+  --text:#e7ecf4; --sub:#93a0b4; --line:#26303d; --line2:#1e2733;
+  --primary:#5b93f7; --primary-d:#7aa8fa; --primary-weak:#16233a;
+  --ok:#3ddc97; --ok-bg:#10241d; --ok-line:#2c6b52;
+  --bad:#ff7b81; --bad-bg:#26141a; --bad-line:#6d3138;
+  --warn:#f0b354; --warn-bg:#241c10;
+  --star:#f2b73a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,textarea,select{font-family:inherit;font-size:inherit;color:var(--text)}
+a{color:var(--primary);text-decoration:none}
+
+/* ================= 框架布局 ================= */
+.app{display:flex;min-height:100vh;min-height:100dvh}
+.sidebar{
+  width:232px;flex:0 0 232px;background:var(--card);border-right:1px solid var(--line);
+  height:100vh;height:100dvh;position:sticky;top:0;display:flex;flex-direction:column;padding:18px 12px 12px;z-index:30;
+}
+.brand{display:flex;align-items:center;gap:9px;padding:0 8px 16px}
+.brand .logo{
+  width:34px;height:34px;border-radius:10px;flex:0 0 34px;display:grid;place-items:center;
+  background:var(--primary);color:#fff;font-weight:700;font-size:15px;letter-spacing:.5px
+}
+.brand .bt{display:block;font-size:14px;font-weight:700;line-height:1.3}
+.brand .bs{display:block;font-size:11px;color:var(--sub);font-weight:400;margin-top:1px}
+.navlist{display:flex;flex-direction:column;gap:2px;overflow:auto;flex:1}
+.navitem{
+  display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;
+  font-size:13.5px;color:var(--sub);transition:background .15s,color .15s;text-align:left;width:100%
+}
+.navitem .ic{width:18px;text-align:center;font-size:14px;opacity:.85}
+.navitem:hover{background:var(--bg2);color:var(--text)}
+.navitem.on{background:var(--primary-weak);color:var(--primary-d);font-weight:600}
+.navitem .badge{margin-left:auto;font-size:11px;background:var(--bg2);color:var(--sub);border-radius:9px;padding:1px 7px;font-weight:600}
+.navitem.on .badge{background:var(--primary);color:#fff}
+.sidefoot{padding:10px 8px 2px;font-size:11px;color:var(--sub);border-top:1px solid var(--line2);margin-top:8px}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 88%,transparent);
+  backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:10px;padding:11px 18px;min-height:54px
+}
+.topbar h1{font-size:15.5px;margin:0;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbtn{
+  border:1px solid var(--line);background:var(--card);border-radius:9px;padding:6px 10px;font-size:12.5px;color:var(--sub);
+  display:inline-flex;align-items:center;gap:5px;transition:.15s
+}
+.tbtn:hover{color:var(--text);border-color:var(--sub)}
+.wrap{width:100%;max-width:880px;margin:0 auto;padding:18px 18px 40px;flex:1}
+
+/* 手机底部导航 */
+.tabbar{display:none}
+
+/* ================= 通用组件 ================= */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.pad{padding:16px}
+.sec-title{font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.4px;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.sec-title::after{content:"";flex:1;height:1px;background:var(--line2)}
+.muted{color:var(--sub)}
+.small{font-size:12.5px}
+.tiny{font-size:11.5px}
+.center{text-align:center}
+.row{display:flex;align-items:center;gap:10px}
+.row.wrap{flex-wrap:wrap}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt24{margin-top:24px}
+.grow{flex:1}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 17px;border-radius:10px;font-size:14px;font-weight:600;
+  background:var(--primary);color:#fff;transition:transform .08s,filter .15s;border:1px solid transparent;
+  white-space:nowrap
+}
+.btn:active{transform:scale(.985)}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:var(--card);color:var(--text);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--primary);color:var(--primary)}
+.btn.soft{background:var(--primary-weak);color:var(--primary-d)}
+.btn.danger{background:var(--bad)}
+.btn.ok{background:var(--ok)}
+.btn.sm{padding:6px 12px;font-size:12.5px;border-radius:8px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.5;pointer-events:none}
+.btn-group{display:flex;gap:10px;flex-wrap:wrap}
+
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:2px 8px;border-radius:7px;background:var(--bg2);color:var(--sub);font-weight:600}
+.tag.s{background:#eaf1ff;color:#2563eb}
+.tag.j{background:#e7f4f6;color:#0e7490}
+.tag.b{background:#fdf1e3;color:#b45309}
+.tag.d{background:#f2ecfe;color:#7c3aed}
+.tag.l{background:#fdeaf3;color:#be185d}
+html[data-theme="dark"] .tag.s{background:#16233a;color:#7aa8fa}
+html[data-theme="dark"] .tag.j{background:#0f2429;color:#5fd0e0}
+html[data-theme="dark"] .tag.b{background:#241c10;color:#f0b354}
+html[data-theme="dark"] .tag.d{background:#1e1830;color:#b79bfb}
+html[data-theme="dark"] .tag.l{background:#2a1520;color:#f77fb2}
+
+/* 进度条 */
+.bar{display:block;height:8px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:99px;background:var(--primary);transition:width .5s cubic-bezier(.2,.8,.3,1)}
+.bar.ok > i{background:var(--ok)}
+.bar.warn > i{background:var(--warn)}
+
+/* ================= 首页 ================= */
+.hero{
+  background:linear-gradient(135deg,var(--primary),#3f7ef0);
+  color:#fff;border-radius:18px;padding:22px;position:relative;overflow:hidden
+}
+html[data-theme="dark"] .hero{background:linear-gradient(135deg,#1a3a6e,#22508f)}
+.hero h2{margin:0 0 4px;font-size:19px;font-weight:700;letter-spacing:.2px}
+.hero p{margin:0;font-size:12.5px;opacity:.86}
+.hero .hstat{display:grid;grid-template-columns:repeat(6,auto);gap:10px 22px;margin-top:16px}
+@media (max-width:700px){.hero .hstat{grid-template-columns:repeat(3,1fr);gap:12px 10px}}
+.hero .hstat b{font-size:19px;display:block;line-height:1.3}
+.hero .hstat span{font-size:11.5px;opacity:.82}
+
+.grid{display:grid;gap:10px}
+.grid.c2{grid-template-columns:repeat(2,1fr)}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.grid.c4{grid-template-columns:repeat(4,1fr)}
+.tile{
+  color:var(--text);text-decoration:none;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;
+  display:flex;flex-direction:column;gap:3px;text-align:left;transition:.15s;box-shadow:var(--shadow)
+}
+.tile:hover{border-color:var(--primary);transform:translateY(-1px)}
+.tile .ti{font-size:17px;margin-bottom:2px}
+.tile .tn{font-size:14px;font-weight:700}
+.tile .td{font-size:11.5px;color:var(--sub);line-height:1.45}
+@media (max-width:700px){
+  .tiles.grid{grid-template-columns:1fr}
+  .tile{flex-direction:row;align-items:center;gap:11px;padding:12px 14px}
+  .tile .ti{font-size:19px;margin:0;width:22px;text-align:center;flex:none}
+  .tile .tn{font-size:14.5px;flex:none}
+  .tile .td{font-size:11.5px;flex:1;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+.stat b{display:block;font-size:20px;font-weight:700;line-height:1.3}
+.stat span{font-size:11.5px;color:var(--sub)}
+.stat.ok b{color:var(--ok)}
+.stat.bad b{color:var(--bad)}
+
+.progline{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2);font-size:13px}
+.progline:last-child{border-bottom:0}
+.progline .pn{width:66px;flex:0 0 66px;color:var(--sub);font-size:12.5px}
+.progline .pv{width:66px;flex:0 0 66px;text-align:right;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+
+/* ================= 题目卡 ================= */
+.qcard{padding:18px}
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.qidx{font-size:12px;color:var(--sub);margin-left:auto;font-variant-numeric:tabular-nums}
+.qtext{font-size:15.5px;line-height:1.8;font-weight:500;letter-spacing:.1px}
+.opt{
+  display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;
+  border:1px solid var(--line);background:var(--card);border-radius:11px;padding:11px 13px;margin-top:9px;
+  transition:.15s;font-size:14.5px;line-height:1.6
+}
+.opt .k{
+  flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--sub);background:var(--card2);margin-top:1px
+}
+.opt:hover{border-color:var(--primary);background:var(--primary-weak)}
+.opt.sel{border-color:var(--primary);background:var(--primary-weak)}
+.opt.sel .k{background:var(--primary);border-color:var(--primary);color:#fff}
+.opt.right{border-color:var(--ok-line);background:var(--ok-bg)}
+.opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad-line);background:var(--bad-bg)}
+.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt .tx{flex:1;min-width:0}
+
+.blank-in{
+  border:1px solid var(--line);border-bottom:2px solid var(--primary);background:var(--card2);
+  border-radius:8px;padding:5px 8px;font-size:14.5px;min-width:110px;max-width:100%;width:auto;
+  outline:none;transition:.15s;margin:0 3px
+}
+.blank-in:focus{border-color:var(--primary);background:var(--primary-weak)}
+.blank-in.right{border-color:var(--ok);background:var(--ok-bg);color:var(--ok);font-weight:600}
+.blank-in.wrong{border-color:var(--bad);background:var(--bad-bg);color:var(--bad);font-weight:600;text-decoration:line-through}
+
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:13.5px;border:1px solid}
+.fb.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.fb.bad{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+.fb .fbt{font-weight:700;display:flex;align-items:center;gap:6px}
+.fb .fbc{color:var(--text);margin-top:6px;line-height:1.75}
+.fb .fbc b{color:var(--ok)}
+html[data-theme="dark"] .fb.ok .fbc b{color:var(--ok)}
+.ansline{margin-top:8px;font-size:13.5px;color:var(--text)}
+.ansline .lb{color:var(--sub)}
+
+.answerbox{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;font-size:14px;line-height:1.9}
+.answerbox p{margin:0 0 9px}
+.answerbox p:last-child{margin-bottom:0}
+.notice{
+  background:var(--warn-bg);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);
+  color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.65
+}
+
+/* 工具条 */
+.qtools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;font-size:12.5px;
+  border:1px solid var(--line);background:var(--card);color:var(--sub);transition:.15s
+}
+.chip:hover{border-color:var(--sub);color:var(--text)}
+.chip.on{background:var(--warn-bg);border-color:var(--warn);color:var(--warn);font-weight:600}
+.chip.staron{background:#fff7e6;border-color:var(--star);color:#9a6a00;font-weight:600}
+html[data-theme="dark"] .chip.staron{background:#241c10;color:var(--star)}
+
+/* 选择器 */
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{
+  padding:7px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);
+  font-size:13px;color:var(--sub);transition:.15s;display:inline-flex;align-items:center;gap:6px
+}
+.pill:hover{border-color:var(--primary);color:var(--primary)}
+.pill.on{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+.pill .n{font-size:11px;opacity:.75}
+
+.field{margin-top:14px}
+.field > label{display:block;font-size:13px;font-weight:600;margin-bottom:8px;color:var(--text)}
+textarea{
+  width:100%;border:1px solid var(--line);border-radius:11px;background:var(--card2);
+  padding:11px 12px;font-size:14px;line-height:1.75;resize:vertical;min-height:110px;outline:none;transition:.15s
+}
+textarea:focus{border-color:var(--primary);background:var(--card)}
+.switch{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
+.switch:last-child{border-bottom:0}
+.switch .sw-t{flex:1;min-width:0}
+.switch .sw-t b{display:block;font-size:13.5px;font-weight:600}
+.switch .sw-t span{font-size:11.5px;color:var(--sub)}
+.tog{
+  width:44px;height:25px;border-radius:99px;background:var(--line);position:relative;transition:.2s;flex:0 0 44px
+}
+.tog::after{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog.on{background:var(--primary)}
+.tog.on::after{left:21px}
+
+/* 列表项（错题/疑难/收藏） */
+.itemlist{display:flex;flex-direction:column;gap:10px}
+.qitem{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;transition:.15s
+}
+.qitem:hover{border-color:color-mix(in srgb,var(--primary) 45%,var(--line))}
+.qitem .qi-top{display:flex;align-items:center;gap:7px;margin-bottom:6px;flex-wrap:wrap}
+.qitem .qi-tx{font-size:13.8px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.qitem .qi-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--sub);align-items:center}
+.qitem .qi-act{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+
+/* 考试 */
+.exambar{
+  position:sticky;top:54px;z-index:15;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:9px 12px;display:flex;align-items:center;gap:10px;margin-bottom:14px;box-shadow:var(--shadow)
+}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;color:var(--primary)}
+.timer.low{color:var(--bad);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.45}}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:7px}
+.navcell{
+  aspect-ratio:1;border:1px solid var(--line);border-radius:8px;font-size:12.5px;color:var(--sub);
+  display:grid;place-items:center;background:var(--card);font-variant-numeric:tabular-nums
+}
+.navcell.done{background:var(--primary-weak);border-color:var(--primary);color:var(--primary-d);font-weight:600}
+.navcell.cur{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:700}
+.navcell.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok);font-weight:600}
+.navcell.bad{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad);font-weight:600}
+
+.scorebox{text-align:center;padding:26px 16px}
+.scorebox .num{font-size:46px;font-weight:800;line-height:1.1;letter-spacing:-1px}
+.scorebox .num.ok{color:var(--ok)}
+.scorebox .num.bad{color:var(--bad)}
+.scorebox .num.mid{color:var(--warn)}
+
+/* 模态 */
+.mask{
+  position:fixed;inset:0;background:rgba(12,18,30,.48);z-index:100;display:flex;align-items:center;justify-content:center;
+  padding:20px;animation:fade .18s ease
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--card);border-radius:16px;width:100%;max-width:400px;padding:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);animation:pop .2s cubic-bezier(.2,.9,.3,1.1)
+}
+@keyframes pop{from{transform:scale(.94);opacity:.4}to{transform:scale(1);opacity:1}}
+.modal h3{margin:0 0 8px;font-size:16px}
+.modal p{margin:0 0 16px;font-size:13.5px;color:var(--sub);line-height:1.7}
+.modal .acts{display:flex;gap:9px;flex-direction:column}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:200;
+  background:rgba(24,32,46,.94);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;
+  box-shadow:0 8px 26px rgba(0,0,0,.28);animation:up .22s ease;max-width:86vw;text-align:center;line-height:1.5
+}
+html[data-theme="dark"] .toast{background:rgba(235,240,248,.95);color:#12161d}
+@keyframes up{from{transform:translate(-50%,10px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+
+.empty{text-align:center;padding:44px 16px;color:var(--sub)}
+.empty .ei{font-size:34px;opacity:.5;margin-bottom:8px}
+.empty p{margin:0 0 14px;font-size:13.5px}
+
+/* ================= 响应式 ================= */
+@media (max-width:1000px){
+  .sidebar{
+    position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%);transition:transform .25s ease;
+    box-shadow:0 0 40px rgba(0,0,0,.2);width:250px;flex-basis:250px
+  }
+  .sidebar.open{transform:translateX(0)}
+  .drawer-mask{position:fixed;inset:0;background:rgba(10,15,25,.42);z-index:29;animation:fade .2s}
+  .tabbar{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;
+    background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);padding:5px 4px calc(5px + env(safe-area-inset-bottom))
+  }
+  .tabbar button{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;
+    font-size:10.5px;color:var(--sub);border-radius:9px
+  }
+  .tabbar button .ti{font-size:17px;line-height:1.2}
+  .tabbar button.on{color:var(--primary);font-weight:700}
+  .wrap{padding:14px 13px calc(84px + env(safe-area-inset-bottom))}
+  .topbar{padding:10px 13px;min-height:50px}
+  .mid-only{display:none}
+  .grid.c4{grid-template-columns:repeat(2,1fr)}
+  .grid.c3{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:1001px){
+  .mobile-only{display:none}
+}
+@media (max-width:420px){
+  .grid.c2{grid-template-columns:1fr}
+  .hero{padding:18px}
+  .qtext{font-size:15px}
+  .grid.c4{grid-template-columns:repeat(2,1fr)}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .tabbar{padding:2px 4px}
+  .tabbar button .ti{font-size:15px}
+  .tabbar button{font-size:9.5px}
+}
+
+/* ---- 补丁：行内换行容器 / 填空长句 / 最近记录 ---- */
+.row.wrapping{flex-wrap:wrap}
+.blank-text{line-height:2.35;font-size:15px}
+.blank-text .blank-in{vertical-align:baseline}
+.blank-in:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+.recent-row{display:flex;flex-direction:column;gap:1px;padding:8px 0;border-bottom:1px solid var(--line2)}
+.recent-row:last-child{border-bottom:0}
+.rr-t{font-size:13px;line-height:1.5}
+.rr-m{font-size:11.5px;color:var(--sub)}
+.progline .pv{white-space:nowrap}
+
+/* 首页快捷入口：窄屏改为单列列表（置于末尾以确保覆盖栅格断点） */
+@media (max-width:700px){
+  .grid.c3.tiles{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .progline.subj{flex-wrap:wrap;gap:3px 8px}
+  .progline.subj .pn{width:auto;flex:0 0 auto;color:var(--text);font-weight:600}
+  .progline.subj .pv{width:auto;flex:0 0 auto;margin-left:auto}
+  .progline.subj .grow{flex:1 1 100%;order:3;line-height:1.6}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="logo">毛概</span>
+      <span>
+        <span class="bt">毛概在线题库</span>
+        <span class="bs">期末复习 · 128 题</span>
+      </span>
+    </div>
+    <div class="navlist" id="navlist"></div>
+    <div class="sidefoot">数据仅保存在本机浏览器</div>
+  </aside>
+  <div id="drawerMask" class="drawer-mask" style="display:none" data-act="drawer"></div>
+  <main class="main">
+    <header class="topbar">
+      <button class="tbtn mobile-only" data-act="drawer" aria-label="菜单">☰</button>
+      <h1 id="pageTitle">首页</h1>
+      <button class="tbtn" data-act="theme-quick" aria-label="切换主题">🌓</button>
+    </header>
+    <div class="wrap" id="view"></div>
+  </main>
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
+<div id="modalRoot"></div>
+<script>
+var QB = {"s":[{"n":1,"q":"贯穿于《毛泽东思想和中国特色社会主义理论体系概论》教材的主线是(  )","o":["马克思列宁主义","马克思主义中国化","马克思主义","马克思主义中国化时代化"],"a":"D"},{"n":2,"q":"毛泽东思想创立于(  )","o":["新民主主义革命时期","社会主义革命和建设时期","改革开放和社会主义现代化建设新时期","中国特色社会主义新时代"],"a":"A"},{"n":3,"q":"毛泽东“马克思主义中国化\"这一命题正式提出是在(  )","o":["党的一大","遵义会议","党的六届六中全会","党的七大"],"a":"C"},{"n":4,"q":"中国特色社会主义理论体系(  )","o":["是马克思主义中国化时代化的第一次历史性飞跃","是马克思主义中国化时代化新的飞跃","形成于社会主义革命和建设时期","包括毛泽东思想"],"a":"B"},{"n":5,"q":"中国共产党为什么能，中国特色社会主义为什么好，归根结底是（   ）","o":["马克思主义行、中国化时代化的马克思主义行","中国人民行","中国传统文化优秀","三民主义行"],"a":"A"},{"n":6,"q":"毛泽东思想形成和发展的时代背景是：","o":["中国沦为半殖民地半封建社会","帝国主义战争和无产阶级革命","第一次世界大战的爆发","中国工人阶级的成长壮大"],"a":"B"},{"n":7,"q":"开辟了世界无产阶级社会主义革命新时代的伟大事件是：","o":["俄国十月革命","五四运动","中国共产党建立","中华人民共和国建立"],"a":"A"},{"n":8,"q":"毛泽东思想形成和发展的实践基础是：","o":["中国共产党领导人民进行革命和建设的成功实践","中国共产党领导的工人运动","中国共产党领导的农民运动","中国共产党领导的学生运动"],"a":"A"},{"n":9,"q":"中国共产党提出新民主主义革命的基本思想是在：","o":["国民革命战争时期","土地革命战争时期","抗日战争时期","解放战争时期"],"a":"A"},{"n":10,"q":"以毛泽东为代表的中国共产党人初步开辟了农村包围城市、武装夺取政权革命道路是在：","o":["国民革命战争时期","土地革命战争时期","抗日战争时期","解放战争时期"],"a":"B"},{"n":11,"q":"毛泽东思想得到系统总结和多方面展开而趋于成熟是在：","o":["国民革命战争时期","土地革命战争时期","抗日战争时期","解放战争时期"],"a":"C"},{"n":12,"q":"正式把毛泽东思想写入党章，并确立为党必须长期坚持的指导思想的是在：","o":["遵义会议","党的六届六中全会","党的七大","党的七届二中全会"],"a":"C"},{"n":13,"q":"中国的武装斗争是无产阶级领导下的以（）为主体的革命战争：","o":["工人","农民","城市小资产阶级","知识分子"],"a":"B"},{"n":14,"q":"中国革命战争在长时期内的主要作战形式是：","o":["游击战","阵地战","游击战和运动战","游击战和阵地战"],"a":"C"},{"n":15,"q":"经济工作和其他一切工作的生命线是：","o":["思想政治工作","组织建设工作","作风建设工作","军队建设工作"],"a":"A"},{"n":16,"q":"中国共产党历史上，第一次使用“毛泽东思想的活的灵魂”的表述是在：","o":["《反对本本主义》","《关于若干历史问题的决议》","《关于修改党章的报告》","《关于建国以来党的若干历史问题的决议》"],"a":"D"},{"n":17,"q":"开始形成了以毛泽东同志为核心的党的第一代中央领导集体的会议是：","o":["遵义会议","洛川会议","六届六中全会","中共七大"],"a":"A"},{"n":18,"q":"毛泽东思想的精髓是：","o":["实事求是","群众路线","独立自主","艰苦奋斗"],"a":"A"},{"n":19,"q":"中国共产党的根本工作路线是：","o":["实事求是","群众路线","独立自主","自力更生"],"a":"B"},{"n":20,"q":"（    ）是我们党一切行动的根本出发点和落脚点，是我们党区别于其他一切政党的根本标志：","o":["实事求是","全心全意为人民服务","独立自主","党的优良作风"],"a":"B"},{"n":21,"q":"中国共产党历史上，第一个明确提出“马克思主义中国化”科学命题和重大任务的领导人是：","o":["李大钊","毛泽东","周恩来","邓小平"],"a":"B"},{"n":22,"q":"中国共产党历史上，第一次明确提出“马克思主义中国化”科学命题和重大任务的的会议是：","o":["党的二大","遵义会议","党的六届六中全会","党的七大"],"a":"C"},{"n":23,"q":"马克思主义中国化第一次历史性飞跃的理论成果是：","o":["毛泽东思想","邓小平理论","科学发展观","习近平新时代中国特色社会主义思想"],"a":"A"},{"n":24,"q":"我们一切路线、方针、政策的制定仍应牢牢立足（）这个最大实际，充分体现其必然要求：","o":["主要矛盾","基本国情","社会性质","根本制度"],"a":"B"},{"n":25,"q":"已经包含了毛泽东思想的活的灵魂的实事求是、群众路线、独立自主三个方面的基本因子的著作是：","o":["《星星之火，可以燎原》","《反对本本主义》","《矛盾论》、《实践论》","《新民主主义论》"],"a":"B"},{"n":26,"q":"近代中国的社会性质是 （   ）。","o":["封建社会主义社会","半殖民地半封建社会","资本主义社会","前资本主义社会"],"a":"B"},{"n":27,"q":"中国新民主主义革命的指导思想是（     ）。","o":["马克思列宁主义","三大政策","新三民主义","西方资产阶级民主主义"],"a":"A"},{"n":28,"q":"中国共产党领导的人民军队的唯一宗旨是（   ）。","o":["全心全意为人民服务","打仗、筹款、做群众工作","坚持党对军队的绝对领导","军民一致、军政一致、官兵一致"],"a":"A"},{"n":29,"q":"中国革命最基本的动力是（    ）。","o":["无产阶级","农民阶级","城市小资产阶级","民族资产阶级"],"a":"A"},{"n":30,"q":"区别新旧两种不同范畴的民主主义革命，其根本的标志是（   ）。","o":["革命的领导权掌握在哪个阶级手里","革命的指导思想不同","革命的对象不同","革命的前途不同"],"a":"A"},{"n":31,"q":"新民主主义经济纲领中极具特色的一项内容是（   ）。","o":["没收封建阶级的土地归农民所有","没收官僚资本主义的垄断资本归新民主主义的国家所有","保护民族工商业","发展资本主义"],"a":"C"},{"n":32,"q":"毛泽东在下列哪一部文献中首次提出了“新民主主义的革命”科学概念？（   ）","o":["《新民主主义论》","《中国革命与中国共产党》","《中国红色政权为什么能够存在》","《中国社会各阶级分析》"],"a":"B"},{"n":33,"q":"毛泽东在《〈共产党人〉发刊词》一文中，总结了中国革命两次胜利和两次失败的经验教训，揭示了中国革命发展的客观规律，提出了党在中国革命中战胜敌人的三个主要的法宝是（   ）。","o":["武装斗争、土地革命、根据地建设","实事求是、群众路线、独立自主","理论联系实际、密切联系群众、自我批评","统一战线、武装斗争、党的建设"],"a":"D"},{"n":34,"q":"新民主主义国家的国体是（   ）。","o":["无产阶级专政","各革命阶级联合专政","资产阶级专政","地方自治"],"a":"B"},{"n":35,"q":"1980年5月，（       ）第一次提出了 “社会主义的本质”这个概念。","o":["毛泽东","邓小平","江泽民","胡锦涛"],"a":"B"},{"n":36,"q":"邓小平理论首要的基本理论问题是（　　）。","o":["什么是改革开放、怎样推进改革开放","什么是社会主义、怎样建设社会主义","实现什么样的发展、怎样发展","建设什么样的党、怎样建设党"],"a":"B"},{"n":37,"q":"党和国家的生命线，人民的幸福线指是：（）","o":["党的基本纲领","党的基本经验","党的基本方略","党的基本路线"],"a":"D"},{"n":38,"q":"“三个代表”重要思想是有机联系科学体系，“贯彻‘三个代表’要求 ，关键在：（ ）","o":["坚持与时俱进","保持党的先进性","坚持执政为民","以人为本的立场"],"a":"A"},{"n":39,"q":"“三个代表”重要思想是有机联系科学体系，“贯彻‘三个代表’要求 ，核心在：（ ）","o":["坚持与时俱进","保持党的先进性","坚持执政为民","以人为本的立场"],"a":"B"},{"n":40,"q":"“三个代表”重要思想是有机联系科学体系，“贯彻‘三个代表’要求 ，本质在：（ ）","o":["坚持与时俱进","保持党的先进性","坚持执政为民","以人为本的立场"],"a":"C"},{"n":41,"q":"生产力最革命、最活跃的因素是：（ ）","o":["生产资料","科学技术","人","劳动对象"],"a":"C"},{"n":42,"q":"江泽民指出，第一资源是：（ ）","o":["石油资源","生态资源","人才资源","劳动力资源"],"a":"C"},{"n":43,"q":"我们党站在时代前列，保持先进性的根本体现和根本要求是：（）","o":["必须牢牢把握先进文化的前进方向，建设社会主义精神文明","不断实现好维护好发展好最广大人民的根本利益","满足人民群众日益增长的物质文化需要","始终代表中国先进生产力的发展要求，大力促进先进生产力的发展"],"a":"D"},{"n":44,"q":"党全部工作的出发点和落脚点是(  )","o":["经济建设","全面建设小康社会","坚持与时俱进","不断实现好维护好发展好最广大人民的根本利益"],"a":"D"},{"n":45,"q":"党的(  )把科学发展观写入党章，科学发展观进一步走向成熟。","o":["十六大","十七大","十八大","十九大"],"a":"B"},{"n":46,"q":"全面协调可持续中的“可持续”是指:()","o":["发展要有协调性、均衡性，各个方面、各个环节的发展要相互适应、相互促进","发展要有全面性、整体性，不仅经济发展，而且各个方面都要发展","发展要有持久性、连续性，不仅当前要发展，而且要保证长远发展","发展要有速度、效率、时间，不仅追求公平、正义、平衡"],"a":"C"},{"n":47,"q":"全面协调可持续中的“全面”是指:()","o":["发展要有协调性、均衡性，各个方面、各个环节的发展要相互适应、相互促进","发展要有全面性、整体性，不仅经济发展，而且各个方面都要发展","发展要有持久性、连续性，不仅当前要发展，而且要保证长远发展","发展要有速度、效率、时间，不仅追求公平、正义、平衡"],"a":"B"},{"n":48,"q":"根据科学发展观，坚持中国特色社会主义政治发展道路，最根本的是要()","o":["坚持党的领导","坚持人民当家作主","坚持依法治国","坚持党的领导、人民当家作主和依法治国的有机统一"],"a":"D"},{"n":49,"q":"科学发展观( )","o":["创造性地回答了什么是社会主义、怎样建设社会主义","创造性地建设什么样的党、怎样建设党的问题","创造性地回答了新形势下实现什么样的发展、怎样发展等重大问题","创造性地回答了新时代进行什么样的伟大革命、怎样进行伟大革命的问题"],"a":"C"},{"n":50,"q":"科学发展观的第一要义是()","o":["推动经济社会发展","以人为本","全面协调可持续","统筹兼顾"],"a":"A"},{"n":51,"q":"全面协调可持续中的 “协调”是指:(）","o":["发展要有协调性、均衡性，各个方面、各个环节的发展要相互适应、相互促进","发展要有全面性、整体性，不仅经济发展，而且各个方面都要发展","发展要有持久性、连续性，不仅当前要发展，而且要保证长远发展","发展要有速度、效率、时间，不仅追求公平、正义、平衡"],"a":"A"},{"n":52,"q":"胡锦涛指出:“()是马克思主义政党的本质属性，是马克思主义政党的生命所系、力量所在。”","o":["先进性","纯洁性","革命性","无产阶级属性"],"a":"A"},{"n":53,"q":"科学发展观所说的以人为本是( )","o":["以全体中国公民利益为本","以中国最广大人民的根本利益为本","以中国人民的所有利益和自由为本","以中华民族的利益为本"],"a":"B"}],"j":[{"n":1,"q":"毛泽东思想是马克思主义中国化时代化的第一次历史性飞跃（  ）","a":false},{"n":2,"q":"习近平新时代中国特色社会主义思想实现了马克思主义中国化时代化新的飞跃。（  ）","a":true},{"n":3,"q":"中国特色社会主义理论体系包括毛泽东思想。(  )","a":false},{"n":4,"q":"毛泽东思想和中国特色社会主义理论体系都是中国化时代化的马克思主义（  ）","a":true},{"n":5,"q":"毛泽东思想的科学内涵是：马克思列宁主义在中国的运用和发展、中国共产党集体智慧的结晶、被实践证明了的关于中国革命和建设的正确的理论原则和经验总结。（   ）","a":true},{"n":6,"q":"标志着毛泽东思想初步形成的重要文章主要有：《中国的红色政权为什么能够存在？》、《井冈山的斗争》、《星星之火可以燎原》《反对本本主义》（    ）","a":true},{"n":7,"q":"毛泽东思想继续得到发展是在：国民革命时期、土地革命时期","a":false},{"n":8,"q":"毛泽东认为，中国资产阶级包括：大资产阶级（或买办资产阶级）、 城市小资产阶级、民族资产阶、知识分子（    ）","a":false},{"n":9,"q":"毛泽东思想的活的灵魂是：实事求是、群众路线、独立自主、与时俱进（    ）","a":false},{"n":10,"q":"中国共产党在马克思主义指导下，立足中国国情，走出了一条不同于俄国十月革命的道路，即农村包围城市、武装夺取政权的革命道路。（    ）","a":true},{"n":11,"q":"中国革命走农村包围城市、武装夺取政权的道路，根本在于处理好土地革命、 武装斗争、农村革命根据地建设三者之间的关系。（    ）","a":true},{"n":12,"q":"新民主主义革命的动力包括无产阶级、农民阶级、城市小资产阶级和民族资产阶级。（    ）","a":true},{"n":13,"q":"新民主主义革命的领导力量是资产阶级。（    ）","a":false},{"n":14,"q":"中国革命分两步走，第一步是完成反帝反封建的新民主主义革命任务，第二步是完成社会主义革命任务，这是性质不同但又相互联系的两个革命过程。（    ）","a":true},{"n":15,"q":"在新民主主义向社会主义过渡的时期，民族资产阶级仍然具有两面性，既有剥削工人的一面，又有接受工人阶级及其政党领导的一面。（    ）","a":true},{"n":16,"q":"在对手工业的社会主义改造中，手工业供销合作社是半社会主义性质的。（    ）","a":true},{"n":17,"q":"和平赎买就是国家有偿地将私营企业改变为国营企业，将资本主义私有制改变为社会主义公有制，具体方式是由国家直接支付一笔巨额补偿金。（    ）","a":false},{"n":18,"q":"对资本主义工商业社会主义改造中，全行业公私合营阶段的企业利润采取“四马分肥”的方式。（     ）","a":false},{"n":19,"q":"党在过渡时期总路线的主要内容概括为“一化三改”，其中，“一化”是“主体”，“三改”是“两翼”。（    ）","a":true},{"n":20,"q":"1956年4月，毛泽东提出把马克思列宁主义基本原理同中国具体实际进行“第二次结合”，其目的是找出在中国怎样建设社会主义的道路。（    ）","a":true},{"n":21,"q":"毛泽东在《论十大关系》中论述的第一大关系，即重工业、轻工业和农业的关系。（    ）","a":true},{"n":22,"q":"鉴于中国社会生产力落后，经济基础薄弱的情况，毛泽东指出，要把轻工业作为我国经济建设的重点。（    ）","a":false},{"n":23,"q":"解决敌我矛盾应采用说服的方法。（    ）","a":false},{"n":24,"q":"新中国成立后特别是社会主义制度建立后，我国于1954年颁布了第一部《中华人民共和国宪法》。（    ）","a":true},{"n":25,"q":"邓小平理论是马克思主义中国化的开篇之作。（　　）","a":true},{"n":26,"q":"我国最大的实际是正处于并将长期处于社会主义初级阶段。（　　）","a":true},{"n":27,"q":"计划和市场都是经济手段，不属于社会基本制度范畴。（　　）","a":true},{"n":28,"q":"共同富裕就是全体人民同步富裕、平均富裕。（　　）","a":false},{"n":29,"q":"以人为本，实质上就是中国古代的民本思想。（    ）","a":false},{"n":30,"q":"建设生态文明，实质上就是要建设以资源环境承载力为基础、以自然规律为准则、以可持续发展为目标的资源节约型、环境友好型社会。（    ）","a":true},{"n":31,"q":"执政能力建设是党执政后的一项根本性建设。（    ）","a":true},{"n":32,"q":"以人为本的“人”，是指人民群众，就是以工人、农民、知识分子等劳动者为主体，包括社会各阶层人民在内的中国最广大人民。（    ）","a":true},{"n":33,"q":"人民群众是历史的创造者，是推动社会发展的决定性力量。（    ）","a":true},{"n":34,"q":"新中国成立后特别是社会主义制度建立后，我国于1954年颁布了第一部《中华人民共和国宪法》。（      ）","a":true}],"b":[{"n":1,"segs":["1945年","将毛泽东思想写入党章，确立为党必须长期坚持的指导思想。"],"ans":["党的七大"]},{"n":2,"segs":["1917年","胜利开辟了世界无产阶级社会主义革命的新时代，也给中国送来了马克思列宁主义、帮助中国的先进分子开始用无产阶级的世界观作为观察国家命运的工具，中国革命从此有了科学的指导思想。"],"ans":["俄国十月革命"]},{"n":3,"segs":["","是马克思主义中国化时代化的第一个重大理论成果是马克思列宁主义在中国的运用和发展，是被实践证明了的关于中国革命和建设的正确的理论原则和经验总结，是中国共产党集体智慧的结晶，是党必须长期坚持的指导思想。"],"ans":["毛泽东思想"]},{"n":4,"segs":["人民军队必须以","为唯一宗旨。"],"ans":["全心全意为人民服务"]},{"n":5,"segs":["","这是革命的首要问题。"],"ans":["分清敌友。"]},{"n":6,"segs":["必须把","建设始终放在党的建设的首位。"],"ans":["思想"]},{"n":7,"segs":["1956年，毛泽东先后在中央政治局扩大会议和最高国务会议上，作了","报告，明确提出了以苏为鉴，独立自主地探索适合中国情况的社会主义建设道路，这标志着探索中国社会主义建设道路的良好开端。"],"ans":["《论十大关系》"]},{"n":8,"segs":["社会主义建设道路初步探索时期，","提出了以农业为基础，以工业为主导，以农轻重为序发展国民经济的总方针。"],"ans":["毛泽东"]},{"n":9,"segs":["敌我矛盾和人民内部矛盾的性质不同，解决的方法也不同，前者是分清敌我的问题，后者是分清","的问题。"],"ans":["是非"]},{"n":10,"segs":["“以","为中心，坚持四项基本原则，坚持改革开放”即“一个中心，两个基本点”是党在社会主义初级阶段基本路线的简明概括。"],"ans":["经济"]},{"n":11,"segs":["","、实事求是是邓小平理论的精髓。"],"ans":["解放思想"]},{"n":12,"segs":["社会主义本质是解放生产力，发展生产力，消灭剥削，消除两极分化，最终达到","。"],"ans":["共同富裕"]},{"n":13,"segs":["毛泽东在《<共产党人>发刊词》一文中，总结了中国革命两次胜利和两次失败的经验教训，揭示了中国革命发展的客观规律，提出了","、武装斗争、党的建设是党在中国革命中战胜敌人的三个主要法宝。"],"ans":["统一战线"]},{"n":14,"segs":["“三个有利于”标准：是否有利于发展社会主义社会的生产力，是否有利于增强社会主义国家的","，是否有利于提高人民的生活水平。"],"ans":["综合国力"]},{"n":15,"segs":["贯彻三个代表重要思想，必须把","作为执政兴国的第一要务，不断开创社会主义现代化建设新局面。"],"ans":["发展"]},{"n":16,"segs":["把社会主义市场经济体制确立为我国经济体制改革的目标是在","。"],"ans":["党的十四大"]},{"n":17,"segs":["科学发展观的核心立场是",""],"ans":["以人为本"]},{"n":18,"segs":["科学发展观的根本方法是",""],"ans":["统筹兼顾"]},{"n":19,"segs":["科学发展观的基本要求是",""],"ans":["全面协调可持"]}],"d":[{"n":1,"q":"马克思主义中国化时代化的内涵","segs":["马克思主义中国化时代化，就是立足中国国情和时代特点，坚持把马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合，深入研究和解决中国革命、建设、改革不同历史时期的实际问题，真正搞懂面临的时代课题，不断吸收新的时代内容，科学回答时代提出的重大理论和实践课题，创造新的理论成果。"]},{"n":2,"q":"马克思主义中国化时代化的重大理论成果","segs":["马克思主义中国化时代化的重大理论成果包括，毛泽东思想，邓小平理论，“三个代表”重要思想，科学发展观，习近平新时代中国特色社会主义思想。"]},{"n":3,"q":"简述毛泽东思想的活的灵魂。","segs":["（1）1981年党的十一届六中全会通过的《中国共产党中央委员会关于建国以来党的若干历史问题的决议》指出：贯穿于毛泽东思想各个组成部分的立场、观点和方法，是毛泽东思想的活的灵魂，它们有三个基本方面，即实事求是，群众路线，独立自主。","（2）实事求是，就是一切从实际出发，理论联系实际，坚持在实践中检验真理和发展真理。群众路线，就是一切为了群众，一切依靠群众，从群众中来，到群众中去，把党的正确主张变为群众的自觉行动。独立自主，就是坚持独立思考，走自己的路，就是坚定不移地维护民族独立、捍卫国家主权，把立足点放在依靠自己力量的基础上，同时积极争取外援，开展国际经济文化交流，学习外国一切对我们有益的先进事物。"]},{"n":4,"q":"简述毛泽东思想的历史地位。","segs":["（1）毛泽东思想是马克思主义中国化的第一个重大理论成果。毛泽东是马克思主义中国化的伟大开拓者，是毛泽东思想的主要创立者。在中国共产党历史上，毛泽东第一个明确提出了“马克思主义中国化”的科学命题和重大任务，深刻论证了马克思主义中国化的必要性和极端重要性，系统阐述了马克思主义中国化的科学内涵和实现马克思主义中国化的正确途径，开辟了马克思主义在中国发展的宽广道路，为党领导的革命和建设事业的发展奠定了坚实的思想理论基础。","（2）毛泽东思想是中国革命和建设的科学指南。毛泽东思想是被实践证明了的关于中国革命和建设的正确的理论原则和经验总结。","（3）毛泽东思想是中国共产党和中国人民宝贵的精神财富。毛泽东追求和倡导的中华民族重新自立于世界民族之林的远大理想、实事求是的思想路线、全心全意为人民服务的奋斗宗旨、自力更生、艰苦奋斗的革命精神等等，依然是中国人民不断奋进的强大精神动力，将长期激励和指导我们前进。"]},{"n":5,"q":"简述新民主主义革命的总路线。","segs":["无产阶级领导的，人民大众的，反对帝国主义、封建主义和官僚资本主义的革命。"]},{"n":6,"q":"简述新民主主义经济纲领的主要内容。","segs":["新民主主义的经济纲领是：没收封建地主阶级的土地归农民所有，没收官僚资产阶级的垄断资本归新民主主义的国家所有，保护民族工商业。"]},{"n":7,"q":"简述党在社会主义建设道路的初步探索中取得了哪些重要的理论成果？","segs":["第一，调动一切积极因素为社会主义事业服务的思想。","第二，正确认识和处理社会主义社会矛盾的思想。","第三，走中国工业化道路的思想。","第四，初步探索的其他理论成果等。"]},{"n":8,"q":"简述党对社会主义建设道路初步探索的意义？","segs":["第一，巩固和发展了我国的社会主义制度。","第二，为开创中国特色社会主义提供了宝贵经验、理论准备、物质基础。","第三，丰富了科学社会主义的理论和实践。"]},{"n":9,"q":"简述我国社会主义初级阶段的两层基本含义。","segs":["社会主义初级阶段两层基本含义：","（1）我国社会已经是社会主义社会，必须坚持社会主义方向，不能离开社会主义；","（2）我国社会主义社会还处在初级阶段，生产力发展水平总体不高，必须立足这个实际，不能超越发展阶段。"]},{"n":10,"q":"1992年邓小平同志在南方谈话中概括的社会主义的本质是什么？","segs":["社会主义本质是解放生产力，发展生产力，消灭剥削，消除两极分化，最终达到共同富裕。"]},{"n":11,"q":"“三个代表”重要思想的核心观点是什么?","segs":["我们党要始终代表中国先进生产力的发展要求，我们党要始终代表中国最先进文化的前进方向，我们党要始终代表中国最广大人民的根本利益。"]},{"n":12,"q":"党的十五大报告勾画了实现第三步战略目标的蓝图是什么？","segs":["（1）21世纪第一个十年实现国民生产总值比2000年翻一番，使人民的小康生活更加宽裕，形成比较完善的社会主义市场经济体制；","（2）再经过十年的努力，到建党一百年时，使国民经济更加发展，各项制度更加完善；","（3）到21世纪中叶新中国成立一百年时，基本实现现代化，建成富强民主文明的社会主义国家。"]},{"n":13,"q":"如何理解科学发展观的科学内涵?","segs":["科学发展观，第一要义是推动经济社会发展，核心是以人为本，基本要求是全面协调可持续，根本方法是统筹兼顾。"]},{"n":14,"q":"如何理解科学发展观的历史地位?","segs":["科学发展观是中国特色社会主义理论体系在新世纪新阶段的接续发展，是全面建设小康社会、加快推进社会主义现代化的根本指针。"]},{"n":15,"q":"党在过渡时期总路线的完整表述是什么？","segs":["从中华人民共和国成立，到社会主义改造基本完成，这是一个过渡时期。党在这个过渡时期的总路线和总任务，是要在一个相当长的时期内，逐步实现国家的社会主义工业化，并逐步实现国家对农业、对手工业和对资本主义工商业的社会主义改造。"]},{"n":16,"q":"社会主义改造的历史经验是什么？","segs":["第一、坚持社会主义工业化建设和社会主义改造同时并举；","第二，采取积极引导、逐步过渡的方式；","第三，用和平的方法进行改造。"]}],"l":[{"n":1,"q":"毛泽东思想的活的灵魂是贯穿其各个组成部分的立场、观点和方法。请结合2026年我国推进高质量发展、科技自立自强、乡村振兴等现实，论述坚持实事求是、群众路线、独立自主对当代大学生成长成才的启示。","req":["准确阐释毛泽东思想活的灵魂三个基本方面；","结合 2026 年发展实际，避免空泛；","联系大学生学习、社会实践与价值选择，不少于 800 字；","观点正确，逻辑清晰，史论结合。"],"page":"教材26-32页","segs":[]},{"n":2,"q":"如何认识中国革命走农村包围城市、武装夺取政权道路的必要性及重大意义？","req":[],"page":"教材57-58页","segs":[]},{"n":3,"q":"结合社会主义建设道路初步探索的重要理论成果与经验教训，谈谈新时代大学生应当如何汲取历史启示，立足自身学习、生活与成长践行初心担当？","req":[],"page":"教材第四章93-116页","segs":[]},{"n":4,"q":"邓小平被誉为中国改革开放的总设计师，邓小平理论是中国特色社会主义理论的开篇之作，内容丰富，影响巨大。请结合改革开放的伟大成就，谈谈如何认识邓小平理论的历史地位。","req":["阐释邓小平理论的历史地位；","结合改革开放发展实际，避免空泛；","观点正确，逻辑清晰，史论结合，不少于 800 字；"],"page":"教材188-191页","segs":[]},{"n":5,"q":"当代大学生应如何以“三个代表”重要思想为指导，努力成长为担当民族复兴大任的时代新人？","req":[],"page":"教材第七章193-203页","segs":[]},{"n":6,"q":"如何把握科学发展观的主要内容?","req":[],"page":"教材第八章230-261页","segs":[]}]};
+</script>
+<script>
+/* =========================================================================
+ * 毛概在线题库 · 单文件应用
+ * 模块：数据 / 存储 / 通用UI / 路由 / 首页 / 客观题 / 主观题 / 考试 / 题本 / 统计 / 设置
+ * =======================================================================*/
+'use strict';
+
+/* ---------------------------- 0. 常量与工具 ---------------------------- */
+var NAME = { s: '单选题', j: '判断题', b: '填空题', d: '简答题', l: '论述题' };
+var POOLS = { s: QB.s, j: QB.j, b: QB.b, d: QB.d, l: QB.l };
+var COUNTS = { s: QB.s.length, j: QB.j.length, b: QB.b.length, d: QB.d.length, l: QB.l.length };
+var TOTALQ = COUNTS.s + COUNTS.j + COUNTS.b + COUNTS.d + COUNTS.l;
+var OBJ = ['s', 'j', 'b'];
+var MAST = { none: '未学习', learning: '学习中', mastered: '已掌握', review: '需要复习' };
+
+function $(sel, root) { return (root || document).querySelector(sel); }
+function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+function fmtDate(ts) {
+  if (!ts) return '—';
+  var d = new Date(ts);
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+function fmtDay(ts) {
+  if (!ts) return '—';
+  var d = new Date(ts);
+  return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+function pct(a, b) { return b > 0 ? Math.round(a / b * 1000) / 10 : 0; }
+function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function qkey(t, id) { return t + ':' + id; }
+function getQ(t, id) {
+  var arr = POOLS[t] || [];
+  for (var i = 0; i < arr.length; i++) if (arr[i].n === id) return arr[i];
+  return null;
+}
+function objKeys() { return ['s', 'j', 'b']; }
+function allKeys() { return ['s', 'j', 'b', 'd', 'l']; }
+
+/* ---------------------------- 1. 数据持久化 ---------------------------- */
+var STORE_KEY = 'maogai_bank_v1';
+
+function blankDB() {
+  return {
+    v: 1,
+    stats: { sessions: 0, answered: 0, correct: 0, hardSessions: 0, hardAnswered: 0, hardCorrect: 0 },
+    wrong: {},          // key -> {count,last,fixed}
+    okQ: {},            // key -> 最近一次答对时间
+    hard: {},           // key -> {at,last}
+    hardHistory: [],    // [{key,at,end}]
+    fav: {},            // key -> 收藏时间
+    mastery: { d: {}, l: {} },
+    essayText: {},      // 论述题自主作答
+    exams: [],
+    recent: [],
+    settings: { theme: 'auto', lenient: true }
+  };
+}
+
+var DB = blankDB();
+
+function loadDB() {
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return blankDB();
+    var d = JSON.parse(raw);
+    if (!d || typeof d !== 'object') return blankDB();
+    var base = blankDB();
+    // 合并，避免旧数据缺字段
+    Object.keys(base).forEach(function (k) {
+      if (d[k] === undefined || d[k] === null) d[k] = base[k];
+    });
+    ['stats', 'wrong', 'okQ', 'hard', 'fav', 'mastery', 'essayText', 'settings'].forEach(function (k) {
+      if (typeof d[k] !== 'object' || Array.isArray(d[k])) d[k] = base[k];
+    });
+    if (!d.mastery.d) d.mastery.d = {};
+    if (!d.mastery.l) d.mastery.l = {};
+    if (!Array.isArray(d.hardHistory)) d.hardHistory = [];
+    if (!Array.isArray(d.exams)) d.exams = [];
+    if (!Array.isArray(d.recent)) d.recent = [];
+    ['sessions', 'answered', 'correct', 'hardSessions', 'hardAnswered', 'hardCorrect'].forEach(function (k) {
+      if (typeof d.stats[k] !== 'number') d.stats[k] = 0;
+    });
+    return d;
+  } catch (e) { return blankDB(); }
+}
+
+var saveTimer = null;
+function save() {
+  if (saveTimer) return;
+  saveTimer = setTimeout(function () {
+    saveTimer = null;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(DB)); } catch (e) { toast('保存失败：本地存储空间不足'); }
+  }, 120);
+}
+function saveNow() {
+  if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(DB)); return true; }
+  catch (e) { toast('保存失败：本地存储空间不足'); return false; }
+}
+
+/* ---------------------------- 2. 通用 UI ---------------------------- */
+var toastTimer = null;
+function toast(msg) {
+  var el = $('#toast');
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; document.body.appendChild(el); }
+  el.textContent = msg;
+  el.style.display = 'block';
+  el.style.animation = 'none';
+  void el.offsetWidth;
+  el.style.animation = 'up .22s ease';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.style.display = 'none'; }, 1900);
+}
+
+function closeModal() {
+  var m = $('#modalRoot'); if (m) m.innerHTML = '';
+}
+function openModal(html) {
+  var root = $('#modalRoot');
+  root.innerHTML = '<div class="mask" data-mask="1">' + html + '</div>';
+}
+function confirmBox(opt) {
+  var acts = opt.actions || [
+    { t: opt.okText || '确定', cls: opt.okCls || 'btn', act: opt.onOk },
+    { t: opt.cancelText || '取消', cls: 'btn ghost', act: opt.onCancel }
+  ];
+  var btns = acts.map(function (a, i) {
+    return '<button class="' + (a.cls || 'btn ghost') + ' block" data-modal-btn="' + i + '">' + esc(a.t) + '</button>';
+  }).join('');
+  openModal('<div class="modal"><h3>' + esc(opt.title || '') + '</h3>' +
+    (opt.text ? '<p>' + opt.text + '</p>' : '') +
+    '<div class="acts">' + btns + '</div></div>');
+  window.__modalActs = acts;
+  $$('[data-modal-btn]').forEach(function (b) {
+    b.onclick = function () {
+      var a = window.__modalActs[+b.getAttribute('data-modal-btn')];
+      closeModal();
+      if (a && a.act) a.act();
+    };
+  });
+}
+function alertBox(title, text) {
+  openModal('<div class="modal"><h3>' + esc(title) + '</h3><p>' + text + '</p>' +
+    '<div class="acts"><button class="btn block" data-modal-btn="0">知道了</button></div></div>');
+  $('[data-modal-btn="0"]').onclick = closeModal;
+}
+
+/* ---------------------------- 3. 状态 ---------------------------- */
+var S = {
+  route: '',
+  sess: null,          // 练习会话
+  study: null,         // 主观题学习会话
+  exam: null,          // 考试
+  drawer: false,
+  filter: { wrong: 'all', hard: 'all', fav: 'all' },
+  cfg: {
+    practice: { types: ['s', 'j', 'b'], order: 'seq', size: 'all' },
+    blank: { order: 'seq', size: 'all' },
+    exam: { count: 30, minutes: 30, types: ['s', 'j', 'b'] }
+  }
+};
+
+/* ---------------------------- 4. 业务读写 ---------------------------- */
+function isHard(t, id) { return !!DB.hard[qkey(t, id)]; }
+function isFav(t, id) { return !!DB.fav[qkey(t, id)]; }
+function wrongEntry(t, id) { return DB.wrong[qkey(t, id)] || null; }
+function activeWrong(t, id) { var w = DB.wrong[qkey(t, id)]; return !!(w && !w.fixed); }
+function masteryOf(t, id) {
+  var m = DB.mastery[t]; return (m && m[id]) || 'none';
+}
+function setMastery(t, id, st) {
+  if (!DB.mastery[t]) DB.mastery[t] = {};
+  if (st === 'none') delete DB.mastery[t][id]; else DB.mastery[t][id] = st;
+  save();
+}
+
+function toggleHard(t, id) {
+  var k = qkey(t, id);
+  if (DB.hard[k]) {
+    delete DB.hard[k];
+    save(); toast('已取消疑难标记'); return false;
+  }
+  DB.hard[k] = { at: Date.now(), last: 0 };
+  save(); toast('已加入疑难题本'); return true;
+}
+function resolveHard(t, id) {
+  var k = qkey(t, id);
+  var e = DB.hard[k];
+  if (!e) return;
+  DB.hardHistory.push({ key: k, at: e.at, end: Date.now() });
+  delete DB.hard[k];
+  save();
+}
+function toggleFav(t, id) {
+  var k = qkey(t, id);
+  if (DB.fav[k]) { delete DB.fav[k]; save(); toast('已取消收藏'); return false; }
+  DB.fav[k] = Date.now(); save(); toast('已收藏'); return true;
+}
+
+function recordWrong(t, id) {
+  var k = qkey(t, id), e = DB.wrong[k];
+  if (e) { e.count++; e.last = Date.now(); e.fixed = false; }
+  else DB.wrong[k] = { count: 1, last: Date.now(), fixed: false };
+  delete DB.okQ[k];
+  save();
+}
+function recordRight(t, id) {
+  var k = qkey(t, id), e = DB.wrong[k];
+  DB.okQ[k] = Date.now();
+  if (e && !e.fixed) { e.fixed = true; e.fixedAt = Date.now(); }
+  save();
+}
+function markAnswerStat(t, ok, isHardMode) {
+  DB.stats.answered++;
+  if (ok) DB.stats.correct++;
+  if (isHardMode) { DB.stats.hardAnswered++; if (ok) DB.stats.hardCorrect++; }
+  save();
+}
+function pushRecent(rec) {
+  DB.recent.unshift(rec);
+  if (DB.recent.length > 12) DB.recent.length = 12;
+  save();
+}
+
+/* 已掌握题数（客观题答对过且当前不在错题本 + 主观题标记已掌握） */
+function masteredCount() {
+  var n = 0;
+  Object.keys(DB.okQ).forEach(function (k) {
+    if (!activeWrong(k.split(':')[0], +k.split(':')[1])) n++;
+  });
+  allKeys().forEach(function (t) {
+    if (t !== 'd' && t !== 'l') return;
+    var m = DB.mastery[t] || {};
+    Object.keys(m).forEach(function (id) { if (m[id] === 'mastered') n++; });
+  });
+  return n;
+}
+function wrongCount() {
+  return Object.keys(DB.wrong).filter(function (k) {
+    var e = DB.wrong[k]; return e && !e.fixed;
+  }).length;
+}
+function hardCount() { return Object.keys(DB.hard).length; }
+function favCount() { return Object.keys(DB.fav).length; }
+
+function typeCount(map, t) {
+  return Object.keys(map).filter(function (k) { return k.split(':')[0] === t; }).length;
+}
+
+/* ---------------------------- 5. 路由与导航 ---------------------------- */
+var ROUTES = {
+  home: { t: '首页', fn: routeHome },
+  practice: { t: '客观题练习', fn: routePractice },
+  blank: { t: '填空题专项', fn: routeBlank },
+  short: { t: '简答题学习', fn: routeShort },
+  essay: { t: '论述题学习', fn: routeEssay },
+  exam: { t: '模拟考试', fn: routeExam },
+  run: { t: '答题', fn: routeRun },
+  report: { t: '成绩报告', fn: routeReport },
+  wrong: { t: '错题本', fn: routeWrong },
+  hard: { t: '疑难题本', fn: routeHard },
+  fav: { t: '收藏夹', fn: routeFav },
+  stats: { t: '学习统计', fn: routeStats },
+  settings: { t: '设置', fn: routeSettings }
+};
+
+var NAVS = [
+  { r: 'home', ic: '🏠', t: '首页' },
+  { r: 'practice', ic: '✏️', t: '客观题练习' },
+  { r: 'blank', ic: '🔤', t: '填空题专项' },
+  { r: 'short', ic: '📘', t: '简答题学习' },
+  { r: 'essay', ic: '📝', t: '论述题学习' },
+  { r: 'exam', ic: '⏱️', t: '模拟考试' },
+  { r: 'wrong', ic: '📕', t: '错题本', badge: 'wrong' },
+  { r: 'hard', ic: '🧩', t: '疑难题本', badge: 'hard' },
+  { r: 'fav', ic: '⭐', t: '收藏夹', badge: 'fav' },
+  { r: 'stats', ic: '📊', t: '学习统计' },
+  { r: 'settings', ic: '⚙️', t: '设置' }
+];
+
+function go(hash) {
+  if (location.hash === hash) render(); else location.hash = hash;
+}
+
+function currentRoute() {
+  var h = (location.hash || '#/home').replace(/^#\/?/, '').split('?')[0];
+  if (!ROUTES[h]) h = 'home';
+  return h;
+}
+
+function badgeOf(kind) {
+  if (kind === 'wrong') return wrongCount();
+  if (kind === 'hard') return hardCount();
+  if (kind === 'fav') return favCount();
+  return 0;
+}
+
+function renderNav(cur) {
+  var html = NAVS.map(function (n) {
+    var b = n.badge ? badgeOf(n.badge) : 0;
+    return '<a class="navitem' + (n.r === cur ? ' on' : '') + '" href="#/' + n.r + '">' +
+      '<span class="ic">' + n.ic + '</span><span>' + n.t + '</span>' +
+      (b ? '<span class="badge">' + b + '</span>' : '') + '</a>';
+  }).join('');
+  $('#navlist').innerHTML = html;
+
+  var tabs = [
+    { r: 'home', ic: '🏠', t: '首页' },
+    { r: 'practice', ic: '✏️', t: '刷题' },
+    { r: 'wrong', ic: '📕', t: '错题' },
+    { r: 'hard', ic: '🧩', t: '疑难' },
+    { r: 'exam', ic: '⏱️', t: '考试' },
+    { r: 'stats', ic: '📊', t: '统计' }
+  ];
+  $('#tabbar').innerHTML = tabs.map(function (n) {
+    var on = (n.r === cur) || (n.r === 'practice' && (cur === 'blank' || cur === 'run'));
+    var b = n.r === 'hard' ? hardCount() : n.r === 'wrong' ? wrongCount() : 0;
+    return '<button data-act="nav" data-to="#/' + n.r + '" class="' + (on ? 'on' : '') + '">' +
+      '<span class="ti">' + n.ic + '</span><span>' + n.t + (b ? ' ' + b : '') + '</span></button>';
+  }).join('');
+}
+
+function applyTheme() {
+  var t = DB.settings.theme || 'auto';
+  var dark = t === 'dark' || (t === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#0e1319' : '#f4f6fa');
+}
+
+function render() {
+  var r = currentRoute();
+  S.route = r;
+  var def = ROUTES[r];
+  var out;
+  try { out = def.fn(); } catch (e) { out = { title: '出错了', html: '<div class="card pad">页面渲染异常：' + esc(e.message) + '</div>' }; }
+  $('#pageTitle').textContent = out.title || def.t;
+  $('#view').innerHTML = out.html;
+  renderNav(r);
+  if (out.after) out.after();
+  var m = $('#sidebar');
+  if (S.drawer) { m.classList.add('open'); } else { m.classList.remove('open'); }
+  var dm = $('#drawerMask'); if (dm) dm.style.display = S.drawer ? 'block' : 'none';
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+/* ============================ 首页 ============================ */
+function routeHome() {
+  var answered = DB.stats.answered, correct = DB.stats.correct;
+  var rate = pct(correct, answered);
+  var mastered = masteredCount();
+  var wc = wrongCount(), hc = hardCount(), fc = favCount();
+
+  var tiles = [
+    { r: 'practice', ic: '✏️', t: '开始刷题', d: '单选 / 判断 / 填空' },
+    { r: 'blank', ic: '🔤', t: '填空题专项', d: '逐空判分' },
+    { r: 'short', ic: '📘', t: '简答题学习', d: '16 题 · 背诵' },
+    { r: 'essay', ic: '📝', t: '论述题学习', d: '6 题 · 自主作答' },
+    { r: 'exam', ic: '⏱️', t: '模拟考试', d: '30 题 / 30 分钟' },
+    { r: 'wrong', ic: '📕', t: '错题复习', d: wc + ' 道待复习' },
+    { r: 'hard', ic: '🧩', t: '疑难题复习', d: hc + ' 道待攻克' },
+    { r: 'fav', ic: '⭐', t: '收藏夹', d: fc + ' 道收藏' },
+    { r: 'stats', ic: '📊', t: '学习统计', d: '进度与正确率' }
+  ].map(function (x) {
+    return '<a class="tile" href="#/' + x.r + '"><span class="ti">' + x.ic + '</span>' +
+      '<span class="tn">' + x.t + '</span><span class="td">' + x.d + '</span></a>';
+  }).join('');
+
+  var prog = ['s', 'j', 'b', 'd', 'l'].map(function (t) {
+    var done = progressOf(t);
+    return '<div class="progline"><span class="pn">' + NAME[t] + '</span>' +
+      '<span class="grow"><span class="bar"><i style="width:' + done.p + '%"></i></span></span>' +
+      '<span class="pv">' + done.a + '/' + done.b + '</span></div>';
+  }).join('');
+
+  var lastExam = DB.exams[0];
+  var examHtml = lastExam
+    ? '<a class="card pad row" href="#/exam" style="text-decoration:none;color:inherit"><span class="grow"><b style="font-size:22px">' + lastExam.score + '</b><span class="muted small"> 分 · ' + lastExam.correct + '/' + lastExam.total + ' 题 · ' + fmtDay(lastExam.at) + '</span></span><span class="tag">查看报告</span></a>'
+    : '<a class="card pad row" href="#/exam" style="text-decoration:none;color:inherit"><span class="grow muted small">还没有考试记录，点此开始一次模拟考试</span><span class="tag">去考试</span></a>';
+
+  var recent = DB.recent.length
+    ? '<div class="card pad" style="padding:6px 14px">' + DB.recent.slice(0, 5).map(function (x) {
+      var line = x.kind === 'exam' ? '得分 ' + x.score + ' 分' : (x.correct + '/' + x.total + ' 题');
+      var rt = x.rate != null ? ' · ' + x.rate + '%' : '';
+      return '<div class="recent-row"><span class="rr-t">' + esc(x.title) + '</span>' +
+        '<span class="rr-m">' + line + rt + ' · ' + fmtDay(x.at) + '</span></div>';
+    }).join('') + '</div>'
+    : '<div class="card pad muted small">尚无学习记录，从「开始刷题」开始吧。</div>';
+
+  var unmastered = [];
+  ['s', 'j', 'b'].forEach(function (t) {
+    POOLS[t].forEach(function (q) {
+      if (activeWrong(t, q.n)) unmastered.push({ t: t, n: q.n });
+    });
+  });
+  var unHtml = unmastered.length
+    ? '<div class="card pad"><div class="row"><span class="grow"><b>尚未掌握（错题）</b> <span class="muted small">' + unmastered.length + ' 题</span></span>' +
+    '<a class="btn ghost sm" href="#/wrong">去复习</a></div>' +
+    '<div class="row wrapping mt8">' + unmastered.slice(0, 12).map(function (x) {
+      return '<span class="tag ' + x.t + '">' + NAME[x.t].slice(0, 2) + ' ' + x.n + '</span>';
+    }).join('') + (unmastered.length > 12 ? '<span class="muted small">等 ' + unmastered.length + ' 题</span>' : '') + '</div></div>'
+    : '<div class="card pad muted small">暂无错题，继续保持 👍</div>';
+
+  return {
+    title: '首页',
+    html:
+      '<div class="hero"><h2>毛泽东思想和中国特色社会主义理论体系概论</h2>' +
+      '<p>在线题库 · 共 ' + TOTALQ + ' 题 · 单选' + COUNTS.s + ' / 判断' + COUNTS.j + ' / 填空' + COUNTS.b + ' / 简答' + COUNTS.d + ' / 论述' + COUNTS.l + '</p>' +
+      '<div class="hstat">' +
+      '<div><b>' + fc + '</b><span>收藏</span></div>' +
+      '<div><b>' + answered + '</b><span>累计答题</span></div>' +
+      '<div><b>' + rate + '%</b><span>正确率</span></div>' +
+      '<div><b>' + mastered + '</b><span>已掌握</span></div>' +
+      '<div><b>' + wc + '</b><span>错题</span></div>' +
+      '<div><b>' + hc + '</b><span>疑难</span></div>' +
+      '</div></div>' +
+
+      '<div class="sec-title">快捷入口</div>' +
+      '<div class="grid c3 tiles">' + tiles + '</div>' +
+
+      '<div class="sec-title">最近学习</div>' +
+      '<div class="grid c4">' +
+      '<div class="stat ok"><b>' + mastered + '</b><span>已掌握题目</span></div>' +
+      '<div class="stat bad"><b>' + wc + '</b><span>当前错题</span></div>' +
+      '<div class="stat"><b>' + hc + '</b><span>当前疑难题</span></div>' +
+      '<div class="stat"><b>' + fc + '</b><span>收藏题目</span></div>' +
+      '</div>' +
+
+      '<div class="sec-title">各题型学习进度</div>' +
+      '<div class="card pad">' + prog + '</div>' +
+
+      '<div class="sec-title">尚未掌握的题目</div>' + unHtml +
+
+      '<div class="sec-title">最近一次考试成绩</div>' + examHtml +
+
+      '<div class="sec-title">最近学习记录</div>' + recent
+  };
+}
+
+/* 各题型进度 */
+function progressOf(t) {
+  if (t === 's' || t === 'j' || t === 'b') {
+    var done = 0;
+    Object.keys(DB.okQ).forEach(function (k) {
+      var p = k.split(':');
+      if (p[0] === t && !activeWrong(p[0], +p[1])) done++;
+    });
+    return { a: done, b: COUNTS[t], p: Math.round(done / COUNTS[t] * 100) };
+  }
+  var m = DB.mastery[t] || {}, done2 = 0;
+  Object.keys(m).forEach(function (id) { if (m[id] === 'mastered') done2++; });
+  return { a: done2, b: COUNTS[t], p: Math.round(done2 / COUNTS[t] * 100) };
+}
+
+/* ============================ 6. 练习配置页 ============================ */
+function cfgPractice() { return S.cfg.practice; }
+
+function routePractice() {
+  var c = S.cfg.practice;
+  var typePills = ['s', 'j', 'b'].map(function (t) {
+    var on = c.types.indexOf(t) >= 0;
+    return '<button class="pill' + (on ? ' on' : '') + '" data-act="cfg-type" data-v="' + t + '">' + NAME[t] +
+      ' <span class="n">' + COUNTS[t] + '</span></button>';
+  }).join('');
+  var orderPills = [['seq', '顺序练习'], ['rand', '随机练习']].map(function (o) {
+    return '<button class="pill' + (c.order === o[0] ? ' on' : '') + '" data-act="cfg-order" data-v="' + o[0] + '">' + o[1] + '</button>';
+  }).join('');
+  var sizePills = [['10', '10 题'], ['20', '20 题'], ['30', '30 题'], ['all', '全部题目']].map(function (o) {
+    return '<button class="pill' + (c.size === o[0] ? ' on' : '') + '" data-act="cfg-size" data-v="' + o[0] + '">' + o[1] + '</button>';
+  }).join('');
+
+  var poolSize = c.types.reduce(function (n, t) { return n + COUNTS[t]; }, 0);
+  var realSize = c.size === 'all' ? poolSize : Math.min(+c.size, poolSize);
+
+  return {
+    title: '客观题练习',
+    html:
+      '<div class="card pad">' +
+      '<div class="field"><label>选择题型</label><div class="pills">' + typePills + '</div></div>' +
+      '<div class="field"><label>练习顺序</label><div class="pills">' + orderPills + '</div></div>' +
+      '<div class="field"><label>练习数量</label><div class="pills">' + sizePills + '</div></div>' +
+      '<div class="mt16 muted small">本次将练习 <b style="color:var(--primary)">' + realSize + '</b> 题' +
+      (c.size !== 'all' && poolSize < +c.size ? '（题库不足，已取全部 ' + poolSize + ' 题）' : '') + '</div>' +
+      '<div class="mt16"><button class="btn block" data-act="start-practice">开始练习</button></div>' +
+      '</div>' +
+      '<div class="sec-title">说明</div>' +
+      '<div class="card pad small muted">单选、判断、填空均为客观题，提交后立即判分。答错自动进入错题本；作答过程中可随时「标记疑难」加入疑难题本。</div>'
+  };
+}
+
+function buildList(types, order, size) {
+  var list = [];
+  types.forEach(function (t) {
+    POOLS[t].forEach(function (q) { list.push({ t: t, id: q.n }); });
+  });
+  // 保持题型分组顺序：单选→判断→填空
+  if (order === 'rand') list = shuffle(list);
+  if (size !== 'all') {
+    var n = Math.min(+size, list.length);
+    if (order !== 'rand') {
+      // 顺序练习按顺序取前 n 题（跨题型均衡截取）
+      list = list.slice(0, n);
+    } else list = list.slice(0, n);
+  }
+  return list;
+}
+
+function startPractice() {
+  var c = S.cfg.practice;
+  if (!c.types.length) { toast('请至少选择一种题型'); return; }
+  var list = buildList(c.types.slice(), c.order, c.size);
+  startSession(list, (c.order === 'rand' ? '随机' : '顺序') + '练习', 'practice');
+}
+
+function routeBlank() {
+  var c = S.cfg.blank;
+  var orderPills = [['seq', '顺序练习'], ['rand', '随机练习']].map(function (o) {
+    return '<button class="pill' + (c.order === o[0] ? ' on' : '') + '" data-act="bcfg-order" data-v="' + o[0] + '">' + o[1] + '</button>';
+  }).join('');
+  var sizePills = [['10', '10 题'], ['19', '19 题（全部）']].map(function (o) {
+    return '<button class="pill' + (c.size === o[0] ? ' on' : '') + '" data-act="bcfg-size" data-v="' + o[0] + '">' + o[1] + '</button>';
+  }).join('');
+  return {
+    title: '填空题专项',
+    html:
+      '<div class="card pad">' +
+      '<div class="row"><span class="tag b">填空题</span><span class="muted small">共 ' + COUNTS.b + ' 题，按空判分</span></div>' +
+      '<div class="field"><label>练习顺序</label><div class="pills">' + orderPills + '</div></div>' +
+      '<div class="field"><label>练习数量</label><div class="pills">' + sizePills + '</div></div>' +
+      '<div class="mt16"><button class="btn block" data-act="start-blank">开始练习</button></div>' +
+      '</div>' +
+      '<div class="sec-title">判分说明</div>' +
+      '<div class="card pad small muted">每道填空题按空分别生成输入框，全部空答对才算整题正确。判分时会忽略前后空格、大小写与标点差异；「宽松判分」开启时，答案包含关系也视为正确（可在设置中关闭）。</div>'
+  };
+}
+
+function startBlank() {
+  var c = S.cfg.blank;
+  var list = QB.b.map(function (q) { return { t: 'b', id: q.n }; });
+  if (c.order === 'rand') list = shuffle(list);
+  if (c.size !== 'all') list = list.slice(0, Math.min(+c.size, list.length));
+  startSession(list, '填空题专项', 'blank');
+}
+
+/* ============================ 7. 会话与答题 ============================ */
+function startSession(list, title, kind) {
+  if (!list.length) { toast('没有可练习的题目'); return; }
+  S.sess = {
+    list: list, i: 0, kind: kind || 'practice', title: title,
+    submitted: false, pick: null, vals: [], reveal: false,
+    done: [], startedAt: Date.now(), hardMode: (kind === 'hard')
+  };
+  if (kind === 'hard') DB.stats.hardSessions++;
+  if (kind === 'practice' || kind === 'blank') DB.stats.sessions++;
+  save();
+  go('#/run');
+}
+
+function curQ() {
+  if (!S.sess) return null;
+  var it = S.sess.list[S.sess.i];
+  return it ? { t: it.t, id: it.id, q: getQ(it.t, it.id) } : null;
+}
+
+function stashState() {
+  if (!S.sess) return;
+  var it = S.sess.list[S.sess.i];
+  if (!it) return;
+  it._st = {
+    pick: S.sess.pick,
+    vals: (S.sess.vals || []).slice(),
+    submitted: S.sess.submitted,
+    ok: S.sess.lastOk,
+    reveal: S.sess.reveal,
+    peek: S.sess.peek
+  };
+}
+function initAnswerState() {
+  var c = curQ(); if (!c) return;
+  var it = S.sess.list[S.sess.i];
+  var st = it && it._st;
+  if (st) {
+    S.sess.pick = st.pick;
+    S.sess.vals = (st.vals || []).slice();
+    S.sess.submitted = st.submitted;
+    S.sess.lastOk = st.ok;
+    S.sess.reveal = !!st.reveal;
+    S.sess.peek = !!st.peek;
+    return;
+  }
+  S.sess.submitted = false; S.sess.pick = null; S.sess.reveal = false; S.sess.peek = false;
+  S.sess.vals = c.t === 'b' ? c.q.segs.slice(0, c.q.segs.length - 1).map(function () { return ''; }) : [];
+}
+
+/* 空答案归一化比较 */
+function normAns(s) {
+  return String(s == null ? '' : s)
+    .replace(/[\s\u3000]/g, '')
+    .replace(/[，。、；：！？,.;:!?"'“”‘’（）()《》〈〉<>【】\[\]{}—\-…·~`]/g, '')
+    .toLowerCase();
+}
+function checkBlank(user, std) {
+  var a = normAns(user), b = normAns(std);
+  if (!a) return false;
+  if (a === b) return true;
+  if (DB.settings.lenient && a.length >= 3 && b.length >= 3) {
+    if (a.indexOf(b) >= 0 || b.indexOf(a) >= 0) return true;
+  }
+  return false;
+}
+
+function gradeCurrent() {
+  var c = curQ(); if (!c) return false;
+  var s = S.sess;
+  if (c.t === 's') return s.pick === c.q.a;
+  if (c.t === 'j') return s.pick === c.q.a;
+  if (c.t === 'b') {
+    var ok = true;
+    c.q.ans.forEach(function (a, i) { if (!checkBlank(s.vals[i], a)) ok = false; });
+    return ok;
+  }
+  return false;
+}
+
+function submitAnswer() {
+  var c = curQ(); if (!c || S.sess.submitted) return;
+  if (c.t === 's' || c.t === 'j') {
+    if (S.sess.pick === null) { toast('请先选择一个答案'); return; }
+  } else if (c.t === 'b') {
+    var any = S.sess.vals.some(function (v) { return String(v).trim(); });
+    if (!any) { toast('请至少填写一个空'); return; }
+  }
+  var ok = gradeCurrent();
+  S.sess.submitted = true;
+  S.sess.lastOk = ok;
+  markAnswerStat(c.t, ok, S.sess.hardMode);
+  var wasWrong = activeWrong(c.t, c.id);
+  if (ok) recordRight(c.t, c.id); else recordWrong(c.t, c.id);
+  if (ok && wasWrong) toast('答对了，已从错题本移除该题');
+  S.sess.done.push({ t: c.t, id: c.id, ok: ok });
+  save();
+  render();
+  if (ok && S.sess.hardMode) askHardMastered(c.t, c.id);
+}
+
+/* 疑难题答对后：不自动解除，询问用户 */
+function askHardMastered(t, id) {
+  setTimeout(function () {
+    if (!S.sess || currentRoute() !== 'run') return;
+    confirmBox({
+      title: '恭喜你答对了！',
+      text: '你是否已经掌握这道题？<br><span class="muted small">「已掌握」会解除疑难标记并计入已解决疑难题；「还需要复习」则保留在疑难题本。</span>',
+      actions: [
+        { t: '已掌握，解除疑难标记', cls: 'btn ok', act: function () { doResolveHard(t, id); } },
+        { t: '还需要复习，保留标记', cls: 'btn ghost', act: function () { toast('已保留在疑难题本'); } }
+      ]
+    });
+  }, 260);
+}
+
+function doResolveHard(t, id) {
+  resolveHard(t, id);
+  toast('已解除疑难标记，移出疑难题本');
+  if (S.sess && S.sess.hardMode) {
+    // 从当前队列移除
+    S.sess.list = S.sess.list.filter(function (x) { return !(x.t === t && x.id === id); });
+    if (S.sess.i >= S.sess.list.length) S.sess.i = Math.max(0, S.sess.list.length - 1);
+    if (!S.sess.list.length) { finishSession(); return; }
+    initAnswerState();
+  }
+  render();
+}
+
+function nextQ() {
+  if (!S.sess) return;
+  stashState();
+  if (S.sess.i < S.sess.list.length - 1) {
+    S.sess.i++;
+    initAnswerState();
+    render();
+  } else {
+    finishSession();
+  }
+}
+function prevQ() {
+  if (!S.sess || S.sess.i === 0) return;
+  stashState();
+  S.sess.i--;
+  initAnswerState();
+  render();
+}
+
+function finishSession() {
+  var s = S.sess; if (!s) return;
+  var total = s.done.length, correct = s.done.filter(function (x) { return x.ok; }).length;
+  var rate = pct(correct, total);
+  pushRecent({
+    at: Date.now(), kind: s.kind, title: s.title + '（' + total + ' 题）',
+    total: total, correct: correct, rate: rate
+  });
+  saveNow();
+  var unanswered = s.list.length - s.done.length;
+  var html = '<div class="scorebox"><div class="num ' + (rate >= 80 ? 'ok' : rate >= 60 ? 'mid' : 'bad') + '">' + rate + '<span style="font-size:18px">%</span></div>' +
+    '<div class="muted small mt8">本次作答 ' + total + ' 题 · 正确 ' + correct + ' 题 · 还剩 ' + Math.max(0, unanswered) + ' 题未做</div></div>' +
+    '<div class="grid c3 mt16">' +
+    '<div class="stat"><b>' + total + '</b><span>已作答</span></div>' +
+    '<div class="stat ok"><b>' + correct + '</b><span>答对</span></div>' +
+    '<div class="stat bad"><b>' + (total - correct) + '</b><span>答错</span></div>' +
+    '</div>';
+  S.sess = null;
+  openModal('<div class="modal"><h3>' + esc(s.title) + ' 完成</h3><p>' + html + '</p>' +
+    '<div class="acts"><button class="btn block" data-modal-btn="0">返回</button></div></div>');
+  $('[data-modal-btn="0"]').onclick = function () { closeModal(); go('#/home'); };
+}
+
+/* ---- 答题卡片渲染 ---- */
+function qToolsHtml(t, id) {
+  var h = isHard(t, id), f = isFav(t, id);
+  return '<div class="qtools">' +
+    '<button class="chip' + (h ? ' on' : '') + '" data-act="toggle-hard" data-t="' + t + '" data-id="' + id + '">🧩 ' + (h ? '已标记疑难' : '标记疑难') + '</button>' +
+    '<button class="chip' + (f ? ' staron' : '') + '" data-act="toggle-fav" data-t="' + t + '" data-id="' + id + '">' + (f ? '★ 已收藏' : '☆ 收藏') + '</button>' +
+    '</div>';
+}
+
+function fbHtml(c, ok) {
+  var q = c.q;
+  var head = ok ? '✅ 回答正确' : '❌ 回答错误';
+  var body = '';
+  if (c.t === 's') {
+    body = '<div class="ansline"><span class="lb">正确答案：</span><b>' + q.a + '. ' + esc(q.o['ABCD'.indexOf(q.a)]) + '</b></div>';
+    if (!ok) body += '<div class="ansline"><span class="lb">你的答案：</span>' + esc(S.sess.pick || '未作答') + '</div>';
+  } else if (c.t === 'j') {
+    body = '<div class="ansline"><span class="lb">正确答案：</span><b>' + (q.a ? '√ 正确' : '× 错误') + '</b></div>';
+    if (!ok) body += '<div class="ansline"><span class="lb">你的答案：</span>' + (S.sess.pick ? '√ 正确' : '× 错误') + '</div>';
+  } else {
+    body = '<div class="ansline"><span class="lb">标准答案：</span><b>' + q.ans.map(function (a) { return esc(a); }).join(' ／ ') + '</b></div>';
+  }
+  body += '<div class="ansline tiny muted">原始资料未提供本题解析，故不额外生成解析。</div>';
+  return '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><div class="fbt">' + head + '</div><div class="fbc">' + body + '</div></div>';
+}
+
+function peekHtml(c) {
+  var q = c.q, txt = '';
+  if (c.t === 's') txt = q.a + '. ' + q.o['ABCD'.indexOf(q.a)];
+  else if (c.t === 'j') txt = q.a ? '√ 正确' : '× 错误';
+  else txt = q.ans.join(' ／ ');
+  return '<div class="fb" style="background:var(--card2);border-color:var(--line);color:var(--sub)">' +
+    '<div class="fbt" style="color:var(--text)">👀 答案预览（本题不计分）</div>' +
+    '<div class="fbc"><div class="ansline"><span class="lb">正确答案：</span><b>' + esc(txt) + '</b></div></div></div>';
+}
+
+function objCard(c) {
+  var q = c.q, s = S.sess, sub = s.submitted, ok = s.lastOk;
+  var head = '<div class="qhead"><span class="tag ' + c.t + '">' + NAME[c.t] + '</span>' +
+    '<span class="muted tiny">第 ' + q.n + ' 题</span>' +
+    '</div>';
+
+  var bodyHtml = '';
+  if (c.t === 's') {
+    bodyHtml = q.o.map(function (txt, i) {
+      var k = 'ABCD'[i], cls = 'opt';
+      if (sub) {
+        if (k === q.a) cls += ' right';
+        else if (k === s.pick) cls += ' wrong';
+      } else if (k === s.pick) cls += ' sel';
+      return '<button class="' + cls + '" data-act="pick" data-v="' + k + '"' + (sub ? ' disabled' : '') + '>' +
+        '<span class="k">' + k + '</span><span class="tx">' + esc(txt) + '</span></button>';
+    }).join('');
+  } else if (c.t === 'j') {
+    bodyHtml = [[true, '正确'], [false, '错误']].map(function (pair) {
+      var v = pair[0], cls = 'opt';
+      if (sub) {
+        if (v === q.a) cls += ' right';
+        else if (v === s.pick) cls += ' wrong';
+      } else if (v === s.pick) cls += ' sel';
+      return '<button class="' + cls + '" data-act="pick-j" data-v="' + (v ? '1' : '0') + '"' + (sub ? ' disabled' : '') + '>' +
+        '<span class="k">' + (v ? '√' : '×') + '</span><span class="tx">' + pair[1] + '</span></button>';
+    }).join('');
+  } else {
+    bodyHtml = '<div class="blank-text">';
+    q.segs.forEach(function (seg, i) {
+      bodyHtml += esc(seg);
+      if (i < q.segs.length - 1) {
+        var bcls = 'blank-in';
+        if (sub) bcls += checkBlank(s.vals[i], q.ans[i]) ? ' right' : ' wrong';
+        bodyHtml += '<input class="' + bcls + '" data-blank="' + i + '" value="' + esc(s.vals[i] || '') + '" ' +
+          'placeholder="第 ' + (i + 1) + ' 空" autocomplete="off" ' + (sub ? 'disabled' : '') + '>';
+      }
+    });
+    bodyHtml += '</div>';
+    if (sub) {
+      bodyHtml += '<div class="mt12">' + q.ans.map(function (a, i) {
+        var okb = checkBlank(s.vals[i], a);
+        return '<div class="ansline"><span class="lb">第 ' + (i + 1) + ' 空：</span>' +
+          (okb ? '<span style="color:var(--ok);font-weight:600">✓ ' + esc(a) + '</span>'
+            : '<span style="color:var(--bad);text-decoration:line-through">' + esc(s.vals[i] || '（未填）') + '</span> ' +
+            '<span style="color:var(--ok);font-weight:600">' + esc(a) + '</span>') + '</div>';
+      }).join('') + '</div>';
+    }
+  }
+
+  var peek = !sub && !!s.peek;
+  var actions = '';
+  if (!sub) {
+    actions = '<div class="mt16 row">' +
+      (peek
+        ? '<button class="btn ghost" data-act="peek">隐藏答案</button><button class="btn grow" data-act="next">' +
+          (s.i >= s.list.length - 1 ? '完成练习' : '下一题') + '</button>'
+        : '<button class="btn ghost" data-act="peek">看答案</button><button class="btn grow" data-act="submit">提交答案</button>') +
+      '</div>';
+  } else {
+    actions = '<div class="mt16 row">' +
+      (s.i > 0 ? '<button class="btn ghost" data-act="prev">上一题</button>' : '') +
+      '<button class="btn grow" data-act="next">' + (s.i >= s.list.length - 1 ? '完成练习' : '下一题') + '</button></div>';
+  }
+
+  return '<div class="card qcard">' + head +
+    (c.t === 'b' ? '' : '<div class="qtext">' + esc(q.q) + '</div>') +
+    bodyHtml +
+    (sub ? fbHtml(c, ok) : (peek ? peekHtml(c) : '')) +
+    actions + qToolsHtml(c.t, c.id) +
+    '</div>';
+}
+
+/* ---- 主观题卡片（练习流中的疑难/收藏） ---- */
+function subjCard(c) {
+  var q = c.q, reve = S.sess.reveal;
+  var st = masteryOf(c.t, c.id);
+  var head = '<div class="qhead"><span class="tag ' + c.t + '">' + NAME[c.t] + '</span>' +
+    '<span class="muted tiny">第 ' + q.n + ' 题</span>' +
+    '</div>';
+  var extra = '';
+  if (c.t === 'l') {
+    if (q.req && q.req.length) {
+      extra += '<div class="notice mt12"><b>答题要求</b><br>' + q.req.map(function (r, i) { return (i + 1) + '. ' + esc(r); }).join('<br>') + '</div>';
+    }
+    extra += '<div class="mt12 small muted">教材参考：' + esc(q.page) + '</div>';
+  }
+  var ansHtml = '';
+  if (reve) {
+    if (c.t === 'd') {
+      ansHtml = '<div class="answerbox">' + q.segs.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>';
+    } else {
+      ansHtml = '<div class="notice mt12">本题原始资料未提供完整参考答案，请参考指定教材内容：' + esc(q.page) + '。</div>';
+      var mine = DB.essayText[c.id];
+      if (mine) ansHtml += '<div class="mt12 small muted">我的作答：</div><div class="answerbox">' + esc(mine).replace(/\n/g, '<br>') + '</div>';
+    }
+  }
+  return '<div class="card qcard">' + head +
+    '<div class="qtext">' + esc(q.q) + '</div>' + extra + ansHtml +
+    '<div class="mt16 row">' +
+    '<button class="btn ghost grow" data-act="reveal">' + (reve ? '隐藏答案' : (c.t === 'd' ? '查看参考答案' : '查看参考信息')) + '</button>' +
+    '<button class="btn ' + (st === 'mastered' ? 'ok' : '') + ' grow" data-act="set-mastery" data-t="' + c.t + '" data-id="' + c.id + '" data-v="' + (st === 'mastered' ? 'review' : 'mastered') + '">' + (st === 'mastered' ? '已掌握（点击改为需复习）' : '我已掌握') + '</button>' +
+    '</div>' +
+    '<div class="mt12 row"><button class="btn ghost grow" data-act="next">下一题</button></div>' +
+    qToolsHtml(c.t, c.id) +
+    '</div>';
+}
+
+function routeRun() {
+  if (!S.sess) { go('#/home'); return { title: '答题', html: '' }; }
+  if (S.sess.submitted === undefined) initAnswerState();
+  var c = curQ();
+  if (!c || !c.q) { return { title: '答题', html: '<div class="card pad">题目不存在</div>' }; }
+  var progress = Math.round((S.sess.i) / S.sess.list.length * 100);
+  var head = '<div class="row" style="margin-bottom:12px"><span class="muted small grow">' + esc(S.sess.title) + '</span>' +
+    '<span class="muted small">' + (S.sess.i + 1) + '/' + S.sess.list.length + '</span></div>' +
+    '<div class="bar" style="margin-bottom:14px"><i style="width:' + progress + '%"></i></div>';
+  var card = (c.t === 'd' || c.t === 'l') ? subjCard(c) : objCard(c);
+  return { title: S.sess.title || '答题', html: head + card };
+}
+
+/* ============================ 8. 简答题 / 论述题学习 ============================ */
+function routeShort() {
+  if (S.study && S.study.t === 'd') return studyView('d');
+  return studySetup('d');
+}
+function routeEssay() {
+  if (S.study && S.study.t === 'l') return studyView('l');
+  return studySetup('l');
+}
+
+function studySetup(t) {
+  var isD = t === 'd';
+  var modes = isD ? [
+    { k: 'study', ic: '📖', t: '答案学习', d: '边看边记，可分段阅读' },
+    { k: 'recite', ic: '🧠', t: '背诵练习', d: '只看题目，回忆后揭晓' },
+    { k: 'random', ic: '🎲', t: '随机抽题', d: '抽取一部分集中背诵' }
+  ] : [
+    { k: 'study', ic: '📖', t: '题目阅读', d: '只看题目与答题要求' },
+    { k: 'write', ic: '✍️', t: '自主作答', d: '自己写答案并保存' },
+    { k: 'ref', ic: '📚', t: '参考资料学习', d: '查看教材页码与说明' },
+    { k: 'recite', ic: '🧠', t: '背诵检查', d: '回忆后对照要点自评' }
+  ];
+  var tiles = modes.map(function (m) {
+    return '<button class="tile" data-act="study-mode" data-t="' + t + '" data-v="' + m.k + '">' +
+      '<span class="ti">' + m.ic + '</span><span class="tn">' + m.t + '</span><span class="td">' + m.d + '</span></button>';
+  }).join('');
+  var mastered = 0, review = 0, learning = 0;
+  POOLS[t].forEach(function (q) {
+    var m = masteryOf(t, q.n);
+    if (m === 'mastered') mastered++; else if (m === 'review') review++; else if (m === 'learning') learning++;
+  });
+  return {
+    title: isD ? '简答题学习' : '论述题学习',
+    html:
+      '<div class="card pad"><div class="row"><span class="tag ' + t + '">' + NAME[t] + '</span>' +
+      '<span class="muted small">共 ' + COUNTS[t] + ' 题</span></div>' +
+      '<div class="grid c3 mt16">' +
+      '<div class="stat ok"><b>' + mastered + '</b><span>已掌握</span></div>' +
+      '<div class="stat"><b>' + learning + '</b><span>学习中</span></div>' +
+      '<div class="stat bad"><b>' + review + '</b><span>需要复习</span></div>' +
+      '</div></div>' +
+      (isD ? '' : '<div class="notice mt12">原始资料中 6 道论述题均只给出「答题要求」与「教材参考页码」，未提供完整参考答案。本站不代为编造答案，你可使用「自主作答」写下自己的答案并保存。</div>') +
+      '<div class="sec-title">选择学习模式</div>' +
+      '<div class="grid c2">' + tiles + '</div>' +
+      '<div class="sec-title">全部题目</div>' +
+      '<div class="itemlist">' + POOLS[t].map(function (q) {
+        var m = masteryOf(t, q.n);
+        return '<div class="qitem"><div class="qi-top"><span class="tag ' + t + '">' + (isD ? '简答' : '论述') + ' ' + q.n + '</span>' +
+          '<span class="tag">' + MAST[m] + '</span>' +
+          (isFav(t, q.n) ? '<span class="tag" style="color:var(--star)">★</span>' : '') +
+          (isHard(t, q.n) ? '<span class="tag" style="color:var(--warn)">疑难</span>' : '') + '</div>' +
+          '<div class="qi-tx">' + esc(q.q) + '</div>' +
+          '<div class="qi-act"><button class="btn ghost sm" data-act="open-subj" data-t="' + t + '" data-id="' + q.n + '">查看</button>' +
+          '<button class="btn ghost sm" data-act="cycle-mastery" data-t="' + t + '" data-id="' + q.n + '">状态：' + MAST[m] + '</button></div></div>';
+      }).join('') + '</div>'
+  };
+}
+
+function startStudy(t, mode, count) {
+  var list;
+  if (mode === 'random') {
+    var n = count || (t === 'd' ? 5 : 3);
+    list = shuffle(POOLS[t].slice()).slice(0, Math.min(n, COUNTS[t]));
+  } else list = POOLS[t].slice();
+  S.study = { t: t, mode: mode, list: list.map(function (q) { return q.n; }), i: 0, reveal: mode === 'study' || mode === 'ref' };
+  go('#/' + (t === 'd' ? 'short' : 'essay'));
+}
+
+function studyView(t) {
+  var st = S.study;
+  if (!st || !st.list.length) { S.study = null; return studySetup(t); }
+  var id = st.list[st.i];
+  var q = getQ(t, id);
+  var isD = t === 'd';
+  var m = masteryOf(t, id);
+  var progress = Math.round((st.i) / st.list.length * 100);
+
+  var head = '<div class="row" style="margin-bottom:10px">' +
+    '<button class="tbtn" data-act="study-exit">← 返回</button>' +
+    '<span class="grow"></span><span class="muted small">' + (st.i + 1) + '/' + st.list.length + '</span></div>' +
+    '<div class="bar" style="margin-bottom:14px"><i style="width:' + progress + '%"></i></div>';
+
+  var body = '<div class="qhead"><span class="tag ' + t + '">' + NAME[t] + ' ' + q.n + '</span>' +
+    '<span class="tag">' + MAST[m] + '</span>' +
+    (isD ? '' : '<span class="muted tiny">教材参考 ' + esc(q.page) + '</span>') + '</div>' +
+    '<div class="qtext">' + esc(q.q) + '</div>';
+
+  if (!isD && q.req && q.req.length) {
+    body += '<div class="notice mt12"><b>答题要求</b><br>' + q.req.map(function (r, i) { return (i + 1) + '. ' + esc(r); }).join('<br>') + '</div>';
+    if (!q.segs || !q.segs.length) {
+      body += '<div class="muted tiny mt8">本题原始资料未提供完整参考答案，仅提供答题要求与教材参考页码。</div>';
+    }
+  }
+
+  var ansHtml = '';
+  if (st.reveal) {
+    if (isD) {
+      ansHtml = '<div class="answerbox">' + q.segs.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>';
+    } else {
+      if (q.segs && q.segs.length) {
+        ansHtml = '<div class="answerbox">' + q.segs.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>';
+      } else {
+        ansHtml = '<div class="notice mt12">本题原始资料未提供完整参考答案，请参考指定教材内容：' + esc(q.page) + '。</div>';
+      }
+    }
+  }
+
+  var writer = '';
+  if (st.mode === 'write' || (st.mode === 'ref')) {
+    writer = '<div class="field"><label>我的作答（自动保存到本机）</label>' +
+      '<textarea data-essay="' + id + '" rows="8" placeholder="在这里写下你的答案要点……">' + esc(DB.essayText[id] || '') + '</textarea>' +
+      '<div class="row mt8"><span class="muted tiny grow" id="saveHint">输入即自动保存</span>' +
+      '<button class="btn ghost sm" data-act="clear-essay" data-id="' + id + '">清空</button></div></div>';
+  }
+
+  var acts = '<div class="mt16 row wrapping">' +
+    '<button class="btn ghost grow" data-act="reveal">' + (st.reveal ? '隐藏答案' : (isD ? '显示参考答案' : '查看参考资料')) + '</button>' +
+    '<button class="btn ' + (m === 'mastered' ? 'ok' : '') + ' grow" data-act="set-mastery" data-t="' + t + '" data-id="' + id + '" data-v="' + (m === 'mastered' ? 'review' : 'mastered') + '">' + (m === 'mastered' ? '还需复习' : '我已掌握') + '</button>' +
+    '</div>' +
+    '<div class="mt12 row">' +
+    (st.i > 0 ? '<button class="btn ghost" data-act="study-prev">上一题</button>' : '') +
+    '<button class="btn ghost" data-act="set-mastery" data-t="' + t + '" data-id="' + id + '" data-v="learning">学习中</button>' +
+    '<button class="btn grow" data-act="study-next">' + (st.i >= st.list.length - 1 ? '完成' : '下一题') + '</button></div>';
+
+  return {
+    title: NAME[t] + ' · ' + ({ study: '答案学习', recite: '背诵练习', random: '随机抽题', write: '自主作答', ref: '参考资料' }[st.mode] || '学习'),
+    html: head + '<div class="card qcard">' + body + ansHtml + writer + acts + qToolsHtml(t, id) + '</div>'
+  };
+}
+
+/* ============================ 9. 模拟考试 ============================ */
+function routeExam() {
+  if (S.exam && S.exam.submitted && S.exam.report) return reportView(S.exam.report);
+  if (S.exam && !S.exam.submitted) return examRunner();
+  var c = S.cfg.exam;
+  var typePills = ['s', 'j', 'b'].map(function (t) {
+    return '<button class="pill' + (c.types.indexOf(t) >= 0 ? ' on' : '') + '" data-act="ecfg-type" data-v="' + t + '">' + NAME[t] + ' <span class="n">' + COUNTS[t] + '</span></button>';
+  }).join('');
+  var countPills = [20, 30, 50].map(function (n) {
+    return '<button class="pill' + (c.count === n ? ' on' : '') + '" data-act="ecfg-count" data-v="' + n + '">' + n + ' 题</button>';
+  }).join('');
+  var minPills = [20, 30, 45, 60].map(function (n) {
+    return '<button class="pill' + (c.minutes === n ? ' on' : '') + '" data-act="ecfg-min" data-v="' + n + '">' + n + ' 分钟</button>';
+  }).join('');
+  var poolTotal = c.types.reduce(function (n, t) { return n + COUNTS[t]; }, 0);
+  var dist = examDistribution(c.count, c.types);
+
+  return {
+    title: '模拟考试',
+    html:
+      '<div class="card pad">' +
+      '<div class="field"><label>题型范围</label><div class="pills">' + typePills + '</div></div>' +
+      '<div class="field"><label>题目数量</label><div class="pills">' + countPills + '</div></div>' +
+      '<div class="field"><label>考试时长</label><div class="pills">' + minPills + '</div></div>' +
+      '<div class="mt16 muted small">本次组卷：共 <b style="color:var(--primary)">' + Math.min(c.count, poolTotal) + '</b> 题（' +
+      dist.map(function (d) { return NAME[d.t] + ' ' + d.n + ' 题'; }).join(' · ') + '），限时 ' + c.minutes + ' 分钟，随机抽题。</div>' +
+      '<div class="mt16"><button class="btn block" data-act="exam-start">开始考试</button></div>' +
+      '</div>' +
+      '<div class="sec-title">考试规则</div>' +
+      '<div class="card pad small muted">考试过程中不显示正确答案，可随时修改答案并跳题；交卷前需二次确认，时间结束自动交卷。填空题按标准答案判分，全部空答对才计分。主观题不纳入自动评分考试，请到「简答题学习 / 论述题学习」中自主练习。</div>' +
+      (DB.exams.length ? '<div class="sec-title">历史成绩</div><div class="card pad" style="padding:6px 14px">' +
+        DB.exams.slice(0, 6).map(function (e) {
+          return '<div class="progline"><span class="pn" style="width:auto;flex:1;color:var(--text)">' + fmtDay(e.at) + '</span>' +
+            '<span class="pv" style="width:auto">' + e.score + ' 分 · ' + e.correct + '/' + e.total + '</span></div>';
+        }).join('') + '</div>' : '')
+  };
+}
+
+function examDistribution(count, types) {
+  var pool = types.reduce(function (n, t) { return n + COUNTS[t]; }, 0);
+  if (!pool) return [];
+  var total = Math.min(count, pool);
+  var arr = types.map(function (t) { return { t: t, n: COUNTS[t] / pool * total }; });
+  var base = arr.map(function (x) { return { t: x.t, n: Math.floor(x.n) }; });
+  var used = base.reduce(function (a, b) { return a + b.n; }, 0);
+  arr.sort(function (a, b) { return (b.n % 1) - (a.n % 1); });
+  var idx = 0;
+  while (used < total && arr.length) {
+    var target = base.filter(function (b) { return b.t === arr[idx % arr.length].t; })[0];
+    if (target.n < COUNTS[target.t]) { target.n++; used++; }
+    idx++;
+    if (idx > 200) break;
+  }
+  return base.filter(function (b) { return b.n > 0; });
+}
+
+function startExam() {
+  var c = S.cfg.exam;
+  if (!c.types.length) { toast('请至少选择一种题型'); return; }
+  var list = [];
+  examDistribution(c.count, c.types).forEach(function (d) {
+    var pool = shuffle(POOLS[d.t].slice()).slice(0, d.n);
+    pool.forEach(function (q) { list.push({ t: d.t, id: q.n }); });
+  });
+  list = shuffle(list);
+  S.exam = {
+    list: list, i: 0, answers: {}, submitted: false,
+    startedAt: Date.now(), endAt: Date.now() + c.minutes * 60000, minutes: c.minutes, report: null
+  };
+  DB.stats.sessions++; save();
+  render();
+}
+
+function fmtLeft(ms) {
+  if (ms < 0) ms = 0;
+  var s = Math.floor(ms / 1000), m = Math.floor(s / 60);
+  return pad(m) + ':' + pad(s % 60);
+}
+
+function examRunner() {
+  var e = S.exam;
+  var left = e.endAt - Date.now();
+  var c = { t: e.list[e.i].t, id: e.list[e.i].id };
+  var q = getQ(c.t, c.id);
+  var ans = e.answers[e.i];
+  var doneCount = Object.keys(e.answers).filter(function (k) { return hasAns(e.answers[k]); }).length;
+
+  var nav = e.list.map(function (it, i) {
+    var cls = 'navcell';
+    if (hasAns(e.answers[i])) cls += ' done';
+    if (i === e.i) cls += ' cur';
+    return '<button class="' + cls + '" data-act="exam-goto" data-v="' + i + '">' + (i + 1) + '</button>';
+  }).join('');
+
+  var bodyHtml = '';
+  if (c.t === 's') {
+    bodyHtml = q.o.map(function (txt, i) {
+      var k = 'ABCD'[i];
+      return '<button class="opt' + (ans === k ? ' sel' : '') + '" data-act="epick" data-v="' + k + '">' +
+        '<span class="k">' + k + '</span><span class="tx">' + esc(txt) + '</span></button>';
+    }).join('');
+  } else if (c.t === 'j') {
+    bodyHtml = [[true, '正确'], [false, '错误']].map(function (p) {
+      var v = p[0] ? 'T' : 'F';
+      return '<button class="opt' + (ans === v ? ' sel' : '') + '" data-act="epick" data-v="' + v + '">' +
+        '<span class="k">' + (p[0] ? '√' : '×') + '</span><span class="tx">' + p[1] + '</span></button>';
+    }).join('');
+  } else {
+    var vals = Array.isArray(ans) ? ans : [];
+    bodyHtml = '<div style="line-height:2.4">';
+    q.segs.forEach(function (seg, i) {
+      bodyHtml += esc(seg);
+      if (i < q.segs.length - 1) {
+        bodyHtml += '<input class="blank-in" data-eblank="' + i + '" value="' + esc(vals[i] || '') + '" placeholder="第 ' + (i + 1) + ' 空" autocomplete="off">';
+      }
+    });
+    bodyHtml += '</div>';
+  }
+
+  return {
+    title: '模拟考试',
+    after: startExamTimer,
+    html:
+      '<div class="exambar"><span class="grow small muted">已答 <b style="color:var(--primary)">' + doneCount + '</b> / ' + e.list.length + '</span>' +
+      '<span class="timer' + (left < 60000 ? ' low' : '') + '" id="examTimer">' + fmtLeft(left) + '</span>' +
+      '<button class="btn sm" data-act="exam-handin">交卷</button></div>' +
+      '<div class="card qcard">' +
+      '<div class="qhead"><span class="tag ' + c.t + '">' + NAME[c.t] + '</span><span class="muted tiny">第 ' + q.n + '</span>' +
+      '<span class="qidx">' + (e.i + 1) + ' / ' + e.list.length + '</span></div>' +
+      '<div class="qtext">' + (c.t === 'b' ? '' : esc(q.q)) + '</div>' +
+      (c.t === 'b' ? '<div class="mt8"></div>' : '') +
+      bodyHtml +
+      '<div class="mt16 row">' +
+      '<button class="btn ghost" data-act="exam-prev"' + (e.i === 0 ? ' disabled' : '') + '>上一题</button>' +
+      '<button class="btn grow" data-act="exam-next">' + (e.i >= e.list.length - 1 ? '最后一题' : '下一题') + '</button></div>' +
+      '</div>' +
+      '<div class="sec-title">答题卡</div>' +
+      '<div class="card pad"><div class="navgrid">' + nav + '</div></div>'
+  };
+}
+
+function hasAns(v) {
+  if (v == null) return false;
+  if (Array.isArray(v)) return v.some(function (x) { return String(x || '').trim(); });
+  return String(v).trim() !== '';
+}
+
+var examTimerId = null;
+function startExamTimer() {
+  if (examTimerId) clearInterval(examTimerId);
+  examTimerId = setInterval(function () {
+    if (!S.exam || S.exam.submitted) { clearInterval(examTimerId); examTimerId = null; return; }
+    var el = $('#examTimer');
+    var left = S.exam.endAt - Date.now();
+    if (left <= 0) {
+      clearInterval(examTimerId); examTimerId = null;
+      doSubmitExam(true);
+      return;
+    }
+    if (el) {
+      el.textContent = fmtLeft(left);
+      if (left < 60000) el.classList.add('low');
+    }
+  }, 1000);
+}
+
+function gradeExam() {
+  var e = S.exam;
+  var details = [], byType = { s: { n: 0, c: 0 }, j: { n: 0, c: 0 }, b: { n: 0, c: 0 } };
+  var answered = 0, correct = 0, unanswered = 0;
+  e.list.forEach(function (it, i) {
+    var q = getQ(it.t, it.id);
+    var ua = e.answers[i];
+    var ok = false, answeredThis = hasAns(ua);
+    if (!answeredThis) { unanswered++; }
+    else answered++;
+    if (it.t === 's') ok = (ua === q.a);
+    else if (it.t === 'j') ok = ((ua === 'T') === q.a);
+    else if (it.t === 'b') {
+      var arr = Array.isArray(ua) ? ua : [];
+      var filled = arr.filter(function (x) { return String(x || '').trim(); }).length;
+      ok = filled > 0 && q.ans.every(function (a, k) { return checkBlank(arr[k], a); });
+    }
+    if (answeredThis && ok) correct++;
+    byType[it.t].n++;
+    if (answeredThis && ok) byType[it.t].c++;
+    details.push({ t: it.t, id: it.id, user: ua, ok: ok, answered: answeredThis });
+  });
+  var total = e.list.length;
+  return {
+    at: Date.now(), total: total, answered: answered, correct: correct,
+    wrong: answered - correct, unanswered: unanswered,
+    score: total ? Math.round(correct / total * 100) : 0,
+    rate: pct(correct, total), byType: byType, details: details, used: Date.now() - e.startedAt
+  };
+}
+
+function doSubmitExam(auto) {
+  if (!S.exam || S.exam.submitted) return;
+  var rep = gradeExam();
+  S.exam.report = rep;
+  S.exam.submitted = true;
+  if (examTimerId) { clearInterval(examTimerId); examTimerId = null; }
+  DB.exams.unshift({ at: rep.at, total: rep.total, correct: rep.correct, score: rep.score, rate: rep.rate });
+  if (DB.exams.length > 20) DB.exams.length = 20;
+  pushRecent({ at: rep.at, kind: 'exam', title: '模拟考试', total: rep.total, correct: rep.correct, rate: rep.rate, score: rep.score });
+  saveNow();
+  render();
+  toast(auto ? '考试时间到，已自动交卷' : '已交卷');
+}
+
+function askHandin() {
+  var e = S.exam;
+  var done = Object.keys(e.answers).filter(function (k) { return hasAns(e.answers[k]); }).length;
+  var left = e.list.length - done;
+  confirmBox({
+    title: '确认交卷？',
+    text: '共 ' + e.list.length + ' 题，已作答 <b>' + done + '</b> 题' + (left ? '，还有 <b style="color:var(--bad)">' + left + '</b> 题未作答' : '') + '。交卷后不能再修改答案。',
+    actions: [
+      { t: '确认交卷', cls: 'btn', act: function () { doSubmitExam(false); } },
+      { t: '再检查一下', cls: 'btn ghost', act: null }
+    ]
+  });
+}
+
+/* ---- 成绩报告 ---- */
+function reportView(rep) {
+  if (!rep) { return { title: '成绩报告', html: '<div class="card pad">暂无考试记录</div>' }; }
+  var cls = rep.score >= 85 ? 'ok' : rep.score >= 60 ? 'mid' : 'bad';
+  var typeRows = ['s', 'j', 'b'].filter(function (t) { return rep.byType[t].n > 0; }).map(function (t) {
+    var x = rep.byType[t];
+    var p = pct(x.c, x.n);
+    return '<div class="progline"><span class="pn">' + NAME[t] + '</span>' +
+      '<span class="grow"><span class="bar ' + (p >= 80 ? 'ok' : p >= 60 ? '' : 'warn') + '"><i style="width:' + p + '%"></i></span></span>' +
+      '<span class="pv">' + x.c + '/' + x.n + ' · ' + p + '%</span></div>';
+  }).join('');
+
+  var detail = rep.details.map(function (d, i) {
+    var q = getQ(d.t, d.id);
+    var uaTxt = '', stdTxt = '';
+    if (d.t === 's') {
+      uaTxt = d.answered ? d.user + '. ' + q.o['ABCD'.indexOf(d.user)] : '未作答';
+      stdTxt = q.a + '. ' + q.o['ABCD'.indexOf(q.a)];
+    } else if (d.t === 'j') {
+      uaTxt = !d.answered ? '未作答' : (d.user === 'T' ? '正确' : '错误');
+      stdTxt = q.a ? '正确' : '错误';
+    } else {
+      uaTxt = (Array.isArray(d.user) && d.user.filter(function (x) { return String(x || '').trim(); }).length)
+        ? d.user.map(function (x, k) { return '第' + (k + 1) + '空：' + (x || '—'); }).join('；') : '未作答';
+      stdTxt = q.ans.join(' ／ ');
+    }
+    return '<div class="qitem"><div class="qi-top"><span class="tag ' + d.t + '">' + (i + 1) + '. ' + NAME[d.t] + '</span>' +
+      '<span class="tag" style="' + (d.ok ? 'color:var(--ok)' : 'color:var(--bad)') + '">' + (!d.answered ? '未作答' : d.ok ? '正确' : '错误') + '</span></div>' +
+      '<div class="qi-tx" style="-webkit-line-clamp:4">' + esc(d.t === 'b' ? q.segs.join('______') : q.q) + '</div>' +
+      '<div class="qi-meta"><span>你的答案：' + esc(uaTxt) + '</span><span style="color:var(--ok)">正确答案：' + esc(stdTxt) + '</span></div></div>';
+  }).join('');
+
+  return {
+    title: '成绩报告',
+    html:
+      '<div class="card"><div class="scorebox"><div class="num ' + cls + '">' + rep.score + '</div>' +
+      '<div class="muted small mt8">总分 100 分 · 用时 ' + Math.max(1, Math.round(rep.used / 60000)) + ' 分钟 · ' + fmtDate(rep.at) + '</div></div></div>' +
+      '<div class="grid c3 mt16">' +
+      '<div class="stat"><b>' + rep.total + '</b><span>总题数</span></div>' +
+      '<div class="stat"><b>' + rep.answered + '</b><span>已作答</span></div>' +
+      '<div class="stat ok"><b>' + rep.correct + '</b><span>正确题数</span></div>' +
+      '<div class="stat bad"><b>' + rep.wrong + '</b><span>错误题数</span></div>' +
+      '<div class="stat"><b>' + rep.unanswered + '</b><span>未作答</span></div>' +
+      '<div class="stat"><b>' + rep.rate + '%</b><span>总体正确率</span></div>' +
+      '</div>' +
+      '<div class="sec-title">各题型正确率</div><div class="card pad">' + typeRows + '</div>' +
+      '<div class="sec-title">逐题解析</div><div class="itemlist">' + detail + '</div>' +
+      '<div class="mt16 row"><button class="btn ghost grow" data-act="exam-retry">重新考试</button>' +
+      '<a class="btn grow" href="#/home">返回首页</a></div>'
+  };
+}
+
+function routeReport() {
+  if (S.exam && S.exam.report) return reportView(S.exam.report);
+  go('#/exam');
+  return { title: '成绩报告', html: '' };
+}
+
+/* ============================ 10. 错题本 ============================ */
+function collectWrong(filter) {
+  var list = [];
+  Object.keys(DB.wrong).forEach(function (k) {
+    var e = DB.wrong[k];
+    if (!e || e.fixed) return;
+    var p = k.split(':'), t = p[0], id = +p[1];
+    if (filter !== 'all' && t !== filter) return;
+    var q = getQ(t, id);
+    if (!q) return;
+    list.push({ t: t, id: id, e: e, q: q });
+  });
+  list.sort(function (a, b) { return (b.e.last || 0) - (a.e.last || 0); });
+  return list;
+}
+
+function routeWrong() {
+  var f = S.filter.wrong;
+  var list = collectWrong(f);
+  var all = collectWrong('all');
+  var pills = [['all', '全部'], ['s', '单选'], ['j', '判断'], ['b', '填空']].map(function (p) {
+    return '<button class="pill' + (f === p[0] ? ' on' : '') + '" data-act="wrong-filter" data-v="' + p[0] + '">' + p[1] +
+      ' <span class="n">' + collectWrong(p[0]).length + '</span></button>';
+  }).join('');
+
+  var items = list.length ? list.map(function (x) {
+    var q = x.q;
+    var txt = x.t === 'b' ? q.segs.join('______') : q.q;
+    var ans = x.t === 's' ? (q.a + '. ' + q.o['ABCD'.indexOf(q.a)]) : x.t === 'j' ? (q.a ? '正确 √' : '错误 ×') : q.ans.join(' ／ ');
+    return '<div class="qitem"><div class="qi-top"><span class="tag ' + x.t + '">' + NAME[x.t] + ' ' + x.id + '</span>' +
+      '<span class="tag">错 ' + x.e.count + ' 次</span>' +
+      (isHard(x.t, x.id) ? '<span class="tag" style="color:var(--warn)">疑难</span>' : '') +
+      (isFav(x.t, x.id) ? '<span class="tag" style="color:var(--star)">★</span>' : '') + '</div>' +
+      '<div class="qi-tx">' + esc(txt) + '</div>' +
+      '<div class="qi-meta"><span>正确答案：' + esc(ans) + '</span><span>最近答错：' + fmtDay(x.e.last) + '</span></div>' +
+      '<div class="qi-act"><button class="btn sm" data-act="single" data-t="' + x.t + '" data-id="' + x.id + '" data-kind="wrong">重做此题</button>' +
+      '<button class="btn ghost sm" data-act="toggle-hard" data-t="' + x.t + '" data-id="' + x.id + '">' + (isHard(x.t, x.id) ? '取消疑难' : '标记疑难') + '</button>' +
+      '<button class="btn ghost sm" data-act="wrong-del" data-t="' + x.t + '" data-id="' + x.id + '">移出错题本</button></div></div>';
+  }).join('') : '<div class="empty"><div class="ei">🎉</div><p>当前没有待复习的错题</p><a class="btn ghost" href="#/practice">去刷题</a></div>';
+
+  return {
+    title: '错题本',
+    html:
+      '<div class="card pad"><div class="row"><span class="grow"><b style="font-size:20px">' + all.length + '</b> <span class="muted small">道待复习错题</span></span>' +
+      '<button class="btn sm" data-act="wrong-all">全部练习</button>' +
+      '<button class="btn ghost sm" data-act="wrong-rand">随机练习</button></div>' +
+      '<div class="mt12">' + pills + '</div></div>' +
+      '<div class="sec-title">错题列表</div>' +
+      '<div class="itemlist">' + items + '</div>' +
+      (all.length ? '<div class="mt24 center"><button class="btn ghost sm" data-act="wrong-clear">清空错题本</button></div>' : '')
+  };
+}
+
+/* ============================ 11. 疑难题本 ============================ */
+function collectHard(filter) {
+  var list = [];
+  Object.keys(DB.hard).forEach(function (k) {
+    var p = k.split(':'), t = p[0], id = +p[1];
+    if (filter !== 'all' && t !== filter) return;
+    var q = getQ(t, id);
+    if (!q) return;
+    list.push({ t: t, id: id, e: DB.hard[k], q: q });
+  });
+  list.sort(function (a, b) { return (a.e.at || 0) - (b.e.at || 0); });
+  return list;
+}
+
+function routeHard() {
+  var f = S.filter.hard;
+  var list = collectHard(f);
+  var all = collectHard('all');
+  var total = all.length + DB.hardHistory.length;
+  var resolved = DB.hardHistory.length;
+  var rate = total ? Math.round(resolved / total * 100) : 0;
+  var st = DB.stats;
+  var hAcc = pct(st.hardCorrect, st.hardAnswered);
+
+  var pills = [['all', '全部'], ['s', '单选'], ['j', '判断'], ['b', '填空'], ['d', '简答'], ['l', '论述']].map(function (p) {
+    return '<button class="pill' + (f === p[0] ? ' on' : '') + '" data-act="hard-filter" data-v="' + p[0] + '">' + p[1] +
+      ' <span class="n">' + collectHard(p[0]).length + '</span></button>';
+  }).join('');
+
+  var items = list.length ? list.map(function (x) {
+    var q = x.q;
+    var txt = x.t === 'b' ? q.segs.join('______') : q.q;
+    var mst = (x.t === 'd' || x.t === 'l') ? MAST[masteryOf(x.t, x.id)]
+      : (activeWrong(x.t, x.id) ? '未掌握（错题中）' : (DB.okQ[qkey(x.t, x.id)] ? '已答对过' : '未掌握'));
+    return '<div class="qitem"><div class="qi-top"><span class="tag ' + x.t + '">' + NAME[x.t] + ' ' + x.id + '</span>' +
+      (activeWrong(x.t, x.id) ? '<span class="tag" style="color:var(--bad)">错题本中</span>' : '') +
+      (isFav(x.t, x.id) ? '<span class="tag" style="color:var(--star)">★</span>' : '') + '</div>' +
+      '<div class="qi-tx">' + esc(txt) + '</div>' +
+      '<div class="qi-meta"><span>标记：' + fmtDay(x.e.at) + '</span><span>最近练习：' + (x.e.last ? fmtDay(x.e.last) : '未练习') + '</span>' +
+      (mst !== '—' ? '<span>掌握状态：' + mst + '</span>' : '') + '</div>' +
+      '<div class="qi-act"><button class="btn sm" data-act="single" data-t="' + x.t + '" data-id="' + x.id + '" data-kind="hard">单题练习</button>' +
+      '<button class="btn ghost sm" data-act="hard-resolve" data-t="' + x.t + '" data-id="' + x.id + '">已掌握，解除标记</button>' +
+      '<button class="btn ghost sm" data-act="toggle-hard" data-t="' + x.t + '" data-id="' + x.id + '">取消标记</button></div></div>';
+  }).join('') : '<div class="empty"><div class="ei">🧩</div><p>暂无疑难题。练习时点击「标记疑难」即可加入。</p><a class="btn ghost" href="#/practice">去刷题</a></div>';
+
+  return {
+    title: '疑难题本',
+    html:
+      '<div class="card pad"><div class="row"><span class="grow"><b style="font-size:20px">' + all.length + '</b> <span class="muted small">道待攻克疑难题</span></span>' +
+      '<button class="btn sm" data-act="hard-all">顺序练习</button>' +
+      '<button class="btn ghost sm" data-act="hard-rand">随机练习</button></div>' +
+      '<div class="mt12">' + pills + '</div></div>' +
+      '<div class="sec-title">疑难题统计</div>' +
+      '<div class="grid c3">' +
+      '<div class="stat"><b>' + total + '</b><span>历史疑难题</span></div>' +
+      '<div class="stat"><b>' + all.length + '</b><span>当前疑难题</span></div>' +
+      '<div class="stat ok"><b>' + resolved + '</b><span>已解决</span></div>' +
+      '<div class="stat"><b>' + rate + '%</b><span>解决率</span></div>' +
+      '<div class="stat"><b>' + st.hardSessions + '</b><span>专项练习次数</span></div>' +
+      '<div class="stat"><b>' + (st.hardAnswered ? hAcc + '%' : '—') + '</b><span>专项正确率</span></div>' +
+      '</div>' +
+      '<div class="sec-title">疑难题列表</div>' +
+      '<div class="itemlist">' + items + '</div>' +
+      '<div class="sec-title">解除记录</div>' +
+      (DB.hardHistory.length ? '<div class="card pad small muted">' + DB.hardHistory.slice().reverse().slice(0, 20).map(function (h) {
+        var p = h.key.split(':');
+        return '<div class="progline"><span class="pn" style="width:auto;flex:1;color:var(--text)">' + NAME[p[0]] + ' ' + p[1] + '</span>' +
+          '<span class="pv" style="width:auto">' + fmtDay(h.end) + '</span></div>';
+      }).join('') + '</div>' : '<div class="card pad small muted">暂无解除记录</div>')
+  };
+}
+
+/* ============================ 12. 收藏夹 ============================ */
+function collectFav(filter) {
+  var list = [];
+  Object.keys(DB.fav).forEach(function (k) {
+    var p = k.split(':'), t = p[0], id = +p[1];
+    if (filter !== 'all' && t !== filter) return;
+    var q = getQ(t, id);
+    if (!q) return;
+    list.push({ t: t, id: id, at: DB.fav[k], q: q });
+  });
+  list.sort(function (a, b) { return b.at - a.at; });
+  return list;
+}
+
+function routeFav() {
+  var f = S.filter.fav;
+  var list = collectFav(f);
+  var all = collectFav('all');
+  var pills = [['all', '全部'], ['s', '单选'], ['j', '判断'], ['b', '填空'], ['d', '简答'], ['l', '论述']].map(function (p) {
+    return '<button class="pill' + (f === p[0] ? ' on' : '') + '" data-act="fav-filter" data-v="' + p[0] + '">' + p[1] +
+      ' <span class="n">' + collectFav(p[0]).length + '</span></button>';
+  }).join('');
+
+  var items = list.length ? list.map(function (x) {
+    var q = x.q;
+    var txt = x.t === 'b' ? q.segs.join('______') : q.q;
+    return '<div class="qitem"><div class="qi-top"><span class="tag ' + x.t + '">' + NAME[x.t] + ' ' + x.id + '</span>' +
+      (isHard(x.t, x.id) ? '<span class="tag" style="color:var(--warn)">疑难</span>' : '') +
+      (activeWrong(x.t, x.id) ? '<span class="tag" style="color:var(--bad)">错题</span>' : '') + '</div>' +
+      '<div class="qi-tx">' + esc(txt) + '</div>' +
+      '<div class="qi-meta"><span>收藏于 ' + fmtDay(x.at) + '</span></div>' +
+      '<div class="qi-act"><button class="btn sm" data-act="single" data-t="' + x.t + '" data-id="' + x.id + '" data-kind="fav">学习此题</button>' +
+      '<button class="btn ghost sm" data-act="toggle-fav" data-t="' + x.t + '" data-id="' + x.id + '">取消收藏</button></div></div>';
+  }).join('') : '<div class="empty"><div class="ei">⭐</div><p>还没有收藏的题目</p><a class="btn ghost" href="#/practice">去刷题</a></div>';
+
+  return {
+    title: '收藏夹',
+    html:
+      '<div class="card pad"><div class="row"><span class="grow"><b style="font-size:20px">' + all.length + '</b> <span class="muted small">道收藏题目</span></span>' +
+      (all.length ? '<button class="btn sm" data-act="fav-all">收藏专项练习</button>' : '') + '</div>' +
+      '<div class="mt12">' + pills + '</div></div>' +
+      '<div class="sec-title">收藏列表</div><div class="itemlist">' + items + '</div>'
+  };
+}
+
+/* ============================ 13. 学习统计 ============================ */
+function routeStats() {
+  var st = DB.stats;
+  var rate = pct(st.correct, st.answered);
+  var mastered = masteredCount();
+  var totalObjective = COUNTS.s + COUNTS.j + COUNTS.b;
+
+  var typeRows = ['s', 'j', 'b', 'd', 'l'].map(function (t) {
+    var p = progressOf(t);
+    var extra = '';
+    if (t === 's' || t === 'j' || t === 'b') {
+      var done = 0, w = 0;
+      POOLS[t].forEach(function (q) { if (activeWrong(t, q.n)) w++; });
+      extra = '<span class="tiny muted">错题 ' + w + '</span>';
+    }
+    return '<div class="progline"><span class="pn">' + NAME[t] + '</span>' +
+      '<span class="grow"><span class="bar ' + (p.p >= 80 ? 'ok' : p.p >= 40 ? '' : 'warn') + '"><i style="width:' + p.p + '%"></i></span></span>' +
+      '<span class="pv">' + p.a + '/' + p.b + ' · ' + p.p + '%</span>' + extra + '</div>';
+  }).join('');
+
+  var hardTotal = Object.keys(DB.hard).length + DB.hardHistory.length;
+  var resolved = DB.hardHistory.length;
+  var hardRate = hardTotal ? Math.round(resolved / hardTotal * 100) : 0;
+
+  var dTotal = COUNTS.d, lTotal = COUNTS.l;
+  var dStat = { learned: 0, mastered: 0, review: 0 }, lStat = { learned: 0, mastered: 0, review: 0 };
+  POOLS.d.forEach(function (q) {
+    var m = masteryOf('d', q.n);
+    if (m !== 'none') dStat.learned++;
+    if (m === 'mastered') dStat.mastered++;
+    if (m === 'review') dStat.review++;
+  });
+  POOLS.l.forEach(function (q) {
+    var m = masteryOf('l', q.n);
+    if (m !== 'none') lStat.learned++;
+    if (m === 'mastered') lStat.mastered++;
+    if (m === 'review') lStat.review++;
+  });
+
+  return {
+    title: '学习统计',
+    html:
+      '<div class="sec-title" style="margin-top:0">基础数据</div>' +
+      '<div class="grid c4">' +
+      '<div class="stat"><b>' + st.sessions + '</b><span>累计练习次数</span></div>' +
+      '<div class="stat"><b>' + st.answered + '</b><span>累计答题数量</span></div>' +
+      '<div class="stat ok"><b>' + st.correct + '</b><span>累计正确</span></div>' +
+      '<div class="stat bad"><b>' + (st.answered - st.correct) + '</b><span>累计错误</span></div>' +
+      '<div class="stat"><b>' + rate + '%</b><span>总体正确率</span></div>' +
+      '<div class="stat"><b>' + mastered + '</b><span>已掌握题目</span></div>' +
+      '<div class="stat bad"><b>' + wrongCount() + '</b><span>错题数量</span></div>' +
+      '<div class="stat"><b>' + hardCount() + '</b><span>疑难题数量</span></div>' +
+      '<div class="stat"><b>' + favCount() + '</b><span>收藏题目</span></div>' +
+      '</div>' +
+
+      '<div class="sec-title">各题型学习进度</div><div class="card pad">' + typeRows + '</div>' +
+
+      '<div class="sec-title">疑难题统计</div>' +
+      '<div class="grid c3">' +
+      '<div class="stat"><b>' + hardTotal + '</b><span>历史疑难题</span></div>' +
+      '<div class="stat bad"><b>' + hardCount() + '</b><span>当前疑难题</span></div>' +
+      '<div class="stat ok"><b>' + resolved + '</b><span>已解决</span></div>' +
+      '<div class="stat"><b>' + hardRate + '%</b><span>解决率</span></div>' +
+      '<div class="stat"><b>' + st.hardSessions + '</b><span>专项练习次数</span></div>' +
+      '<div class="stat"><b>' + (st.hardAnswered ? pct(st.hardCorrect, st.hardAnswered) + '%' : '—') + '</b><span>专项正确率</span></div>' +
+      '</div>' +
+
+      '<div class="sec-title">主观题统计</div>' +
+      '<div class="card pad">' +
+      '<div class="progline subj"><span class="pn">简答题</span><span class="grow small muted">已学习 ' + dStat.learned + ' / ' + dTotal + '，已掌握 ' + dStat.mastered + '，需复习 ' + dStat.review + '</span>' +
+      '<span class="pv">' + Math.round(dStat.mastered / dTotal * 100) + '%</span></div>' +
+      '<div class="progline subj"><span class="pn">论述题</span><span class="grow small muted">已学习 ' + lStat.learned + ' / ' + lTotal + '，已掌握 ' + lStat.mastered + '，需复习 ' + lStat.review + '</span>' +
+      '<span class="pv">' + Math.round(lStat.mastered / lTotal * 100) + '%</span></div>' +
+      '<div class="progline subj"><span class="pn">整体</span><span class="grow"><span class="bar ok"><i style="width:' + Math.round(mastered / TOTALQ * 100) + '%"></i></span></span>' +
+      '<span class="pv">' + mastered + '/' + TOTALQ + '</span></div>' +
+      '</div>' +
+
+      '<div class="sec-title">最近考试</div>' +
+      (DB.exams.length ? '<div class="card pad" style="padding:6px 14px">' + DB.exams.slice(0, 8).map(function (e) {
+        return '<div class="progline"><span class="pn" style="width:auto;flex:1;color:var(--text)">' + fmtDay(e.at) + '</span>' +
+          '<span class="pv" style="width:auto">' + e.score + ' 分 · ' + e.correct + '/' + e.total + '</span></div>';
+      }).join('') + '</div>' : '<div class="card pad muted small">暂无考试记录</div>')
+  };
+}
+
+/* ============================ 14. 设置 ============================ */
+function routeSettings() {
+  var s = DB.settings;
+  var themePills = [['auto', '跟随系统'], ['light', '浅色'], ['dark', '深色']].map(function (p) {
+    return '<button class="pill' + (s.theme === p[0] ? ' on' : '') + '" data-act="theme" data-v="' + p[0] + '">' + p[1] + '</button>';
+  }).join('');
+
+  return {
+    title: '设置',
+    html:
+      '<div class="card pad">' +
+      '<div class="field" style="margin-top:0"><label>主题模式</label><div class="pills">' + themePills + '</div></div>' +
+      '<div class="mt16"><div class="switch"><div class="sw-t"><b>宽松判分</b><span>填空题忽略标点差异，答案包含关系也算正确</span></div>' +
+      '<button class="tog' + (s.lenient ? ' on' : '') + '" data-act="toggle-lenient"></button></div></div>' +
+      '</div>' +
+
+      '<div class="sec-title">数据管理</div>' +
+      '<div class="card pad">' +
+      '<div class="row wrapping"><button class="btn ghost" data-act="export">导出数据（JSON）</button>' +
+      '<button class="btn ghost" data-act="import">导入数据</button></div>' +
+      '<div class="muted tiny mt8">导出内容包含错题、疑难题、收藏、掌握状态、自主作答与考试记录。导入会覆盖当前学习数据，导入前会校验文件格式。</div>' +
+      '<div class="mt16"><button class="btn ghost" style="color:var(--bad);border-color:var(--bad)" data-act="clear-all">清空学习数据</button></div>' +
+      '<div class="muted tiny mt8">清空只删除学习记录，内置 ' + TOTALQ + ' 道题库不会受影响。</div>' +
+      '</div>' +
+
+      '<div class="sec-title">题库信息</div>' +
+      '<div class="card pad small">' +
+      '<div class="progline"><span class="pn">单选题</span><span class="grow"></span><span class="pv">' + COUNTS.s + ' 题</span></div>' +
+      '<div class="progline"><span class="pn">判断题</span><span class="grow"></span><span class="pv">' + COUNTS.j + ' 题</span></div>' +
+      '<div class="progline"><span class="pn">填空题</span><span class="grow"></span><span class="pv">' + COUNTS.b + ' 题</span></div>' +
+      '<div class="progline subj"><span class="pn">简答题</span><span class="grow"></span><span class="pv">' + COUNTS.d + ' 题</span></div>' +
+      '<div class="progline subj"><span class="pn">论述题</span><span class="grow"></span><span class="pv">' + COUNTS.l + ' 题</span></div>' +
+      '<div class="progline"><span class="pn">合计</span><span class="grow"></span><span class="pv">' + TOTALQ + ' 题</span></div>' +
+      '<div class="muted tiny mt12">题目、编号与答案均照录自《2026-2027第一学期〈毛泽东思想和中国特色社会主义理论体系概论〉期末复习题》原文，未作改写或补写；原文缺失的参考答案已明确标注。</div>' +
+      '</div>' +
+
+      '<div class="sec-title">关于</div>' +
+      '<div class="card pad small muted">毛泽东思想和中国特色社会主义理论体系概论在线题库 · 单文件离线版。所有学习数据仅保存在本机浏览器（localStorage），不会上传。更换设备或清理浏览器数据前，建议先导出备份。</div>'
+  };
+}
+
+/* ============================ 15. 事件 ============================ */
+function bindEvents() {
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-act]');
+    if (!t) {
+      if (e.target.closest('[data-mask]') && !e.target.closest('.modal')) closeModal();
+      return;
+    }
+    var act = t.getAttribute('data-act');
+    var v = t.getAttribute('data-v');
+    var qid = t.getAttribute('data-id');
+    var qt = t.getAttribute('data-t');
+
+    switch (act) {
+      /* 导航 */
+      case 'nav': go(t.getAttribute('data-to')); break;
+      case 'drawer': S.drawer = !S.drawer; render(); break;
+      case 'close-modal': closeModal(); break;
+
+      /* 练习配置 */
+      case 'cfg-type': {
+        var arr = S.cfg.practice.types, i = arr.indexOf(v);
+        if (i >= 0) arr.splice(i, 1); else arr.push(v);
+        render(); break;
+      }
+      case 'cfg-order': S.cfg.practice.order = v; render(); break;
+      case 'cfg-size': S.cfg.practice.size = v; render(); break;
+      case 'bcfg-order': S.cfg.blank.order = v; render(); break;
+      case 'bcfg-size': S.cfg.blank.size = v; render(); break;
+      case 'start-practice': startPractice(); break;
+      case 'start-blank': startBlank(); break;
+
+      /* 答题 */
+      case 'pick': if (!S.sess.submitted) { S.sess.pick = v; render(); } break;
+      case 'pick-j': if (!S.sess.submitted) { S.sess.pick = v === '1'; render(); } break;
+      case 'submit': submitAnswer(); break;
+      case 'peek': if (S.sess) { S.sess.peek = !S.sess.peek; render(); } break;
+      case 'next': nextQ(); break;
+      case 'prev': prevQ(); break;
+      case 'toggle-hard': {
+        toggleHard(qt, +qid);
+        if (S.sess && S.sess.hardMode && !isHard(qt, +qid)) {
+          S.sess.list = S.sess.list.filter(function (x) { return !(x.t === qt && x.id === +qid); });
+          if (S.sess.i >= S.sess.list.length) S.sess.i = Math.max(0, S.sess.list.length - 1);
+          if (!S.sess.list.length) { finishSession(); return; }
+          initAnswerState();
+        }
+        render(); break;
+      }
+      case 'toggle-fav': toggleFav(qt, +qid); render(); break;
+      case 'reveal': {
+        var rv = currentRoute();
+        if (rv === 'run' && S.sess) { S.sess.reveal = !S.sess.reveal; render(); }
+        else if (S.study) { S.study.reveal = !S.study.reveal; render(); }
+        else if (S.sess) { S.sess.reveal = !S.sess.reveal; render(); }
+        break;
+      }
+      case 'set-mastery': {
+        setMastery(qt, +qid, v);
+        if (v === 'mastered' && S.sess && S.sess.hardMode) {
+          doResolveHard(qt, +qid);
+          toast('已标记掌握，并解除疑难标记');
+          return;
+        }
+        toast('掌握状态已更新为「' + MAST[v] + '」');
+        render(); break;
+      }
+      case 'cycle-mastery': {
+        var order = ['none', 'learning', 'mastered', 'review'];
+        var cur = masteryOf(qt, +qid);
+        var nx = order[(order.indexOf(cur) + 1) % order.length];
+        setMastery(qt, +qid, nx);
+        toast('掌握状态：' + MAST[nx]);
+        render(); break;
+      }
+      case 'open-subj': {
+        S.study = { t: qt, mode: 'study', list: [+qid], i: 0, reveal: false };
+        go('#/' + (qt === 'd' ? 'short' : 'essay'));
+        break;
+      }
+      case 'hard-resolve': {
+        confirmBox({
+          title: '确认已掌握？',
+          text: '解除后该题将从疑难题本移除，并计入「已解决疑难题」。错题本与收藏状态不受影响。',
+          actions: [
+            { t: '确认解除', cls: 'btn ok', act: function () { resolveHard(qt, +qid); toast('已解除疑难标记'); render(); } },
+            { t: '再想想', cls: 'btn ghost' }
+          ]
+        });
+        break;
+      }
+
+      /* 主观题学习 */
+      case 'study-mode': {
+        if (v !== 'random') { startStudy(qt, v); break; }
+        var sizes = qt === 'd' ? [5, 10, 16] : [3, 6];
+        var racts = sizes.map(function (n) {
+          return {
+            t: '随机抽 ' + n + ' 题', cls: n === sizes[0] ? 'btn' : 'btn ghost',
+            act: function () { startStudy(qt, 'random', n); }
+          };
+        });
+        racts.push({ t: '取消', cls: 'btn ghost' });
+        confirmBox({ title: '随机抽题数量', text: '从' + NAME[qt] + '中随机抽取，抽取后开始背诵检查。', actions: racts });
+        break;
+      }
+      case 'study-exit': S.study = null; render(); break;
+      case 'study-next': {
+        if (!S.study) break;
+        if (S.study.i < S.study.list.length - 1) { S.study.i++; S.study.reveal = (S.study.mode === 'study' || S.study.mode === 'ref'); render(); }
+        else { S.study = null; toast('本组学习完成'); render(); }
+        break;
+      }
+      case 'study-prev': if (S.study && S.study.i > 0) { S.study.i--; render(); } break;
+      case 'clear-essay': {
+        if (!DB.essayText[qid]) break;
+        confirmBox({
+          title: '清空本题作答？', text: '仅清除这道论述题你写下的内容，不影响其他数据。',
+          actions: [
+            { t: '清空', cls: 'btn danger', act: function () { delete DB.essayText[qid]; saveNow(); toast('已清空'); render(); } },
+            { t: '取消', cls: 'btn ghost' }
+          ]
+        });
+        break;
+      }
+
+      /* 考试 */
+      case 'ecfg-type': {
+        var ea = S.cfg.exam.types, ei = ea.indexOf(v);
+        if (ei >= 0) ea.splice(ei, 1); else ea.push(v);
+        render(); break;
+      }
+      case 'ecfg-count': S.cfg.exam.count = +v; render(); break;
+      case 'ecfg-min': S.cfg.exam.minutes = +v; render(); break;
+      case 'exam-start': startExam(); break;
+      case 'exam-goto': if (S.exam) { S.exam.i = +v; render(); } break;
+      case 'exam-prev': if (S.exam && S.exam.i > 0) { S.exam.i--; render(); } break;
+      case 'exam-next': if (S.exam && S.exam.i < S.exam.list.length - 1) { S.exam.i++; render(); } else toast('已经是最后一题'); break;
+      case 'epick': if (S.exam) { S.exam.answers[S.exam.i] = v; render(); } break;
+      case 'exam-handin': askHandin(); break;
+      case 'exam-retry': S.exam = null; S.cfg.exam.types = S.cfg.exam.types.length ? S.cfg.exam.types : ['s', 'j', 'b']; render(); break;
+      case 'exam-exit': {
+        confirmBox({
+          title: '退出考试？', text: '退出后本次答题进度将丢失。',
+          actions: [
+            { t: '退出考试', cls: 'btn danger', act: function () { if (examTimerId) { clearInterval(examTimerId); examTimerId = null; } S.exam = null; go('#/home'); } },
+            { t: '继续考试', cls: 'btn ghost' }
+          ]
+        });
+        break;
+      }
+
+      /* 题本 */
+      case 'wrong-filter': S.filter.wrong = v; render(); break;
+      case 'hard-filter': S.filter.hard = v; render(); break;
+      case 'fav-filter': S.filter.fav = v; render(); break;
+      case 'single': {
+        startSession([{ t: qt, id: +qid }], '单题练习', t.getAttribute('data-kind') || 'practice');
+        break;
+      }
+      case 'wrong-all': {
+        var wl = collectWrong(S.filter.wrong);
+        if (!wl.length) { toast('没有可练习的错题'); break; }
+        startSession(wl.map(function (x) { return { t: x.t, id: x.id }; }), '错题练习', 'wrong');
+        break;
+      }
+      case 'wrong-rand': {
+        var wr = shuffle(collectWrong(S.filter.wrong));
+        if (!wr.length) { toast('没有可练习的错题'); break; }
+        startSession(wr.map(function (x) { return { t: x.t, id: x.id }; }), '错题随机练习', 'wrong');
+        break;
+      }
+      case 'wrong-del': {
+        delete DB.wrong[qkey(qt, +qid)]; saveNow(); toast('已移出错题本'); render(); break;
+      }
+      case 'wrong-clear': {
+        confirmBox({
+          title: '清空错题本？', text: '将移除全部 ' + wrongCount() + ' 道待复习错题，此操作不可撤销（不影响疑难题与收藏）。',
+          actions: [
+            { t: '确认清空', cls: 'btn danger', act: function () { DB.wrong = {}; saveNow(); toast('错题本已清空'); render(); } },
+            { t: '取消', cls: 'btn ghost' }
+          ]
+        });
+        break;
+      }
+      case 'hard-all': {
+        var hl = collectHard(S.filter.hard);
+        if (!hl.length) { toast('没有可练习的疑难题'); break; }
+        startSession(hl.map(function (x) { return { t: x.t, id: x.id }; }), '疑难题练习', 'hard');
+        break;
+      }
+      case 'hard-rand': {
+        var hr = shuffle(collectHard(S.filter.hard));
+        if (!hr.length) { toast('没有可练习的疑难题'); break; }
+        startSession(hr.map(function (x) { return { t: x.t, id: x.id }; }), '疑难题随机练习', 'hard');
+        break;
+      }
+      case 'fav-all': {
+        var fl = collectFav(S.filter.fav);
+        if (!fl.length) { toast('没有可学习的收藏题'); break; }
+        startSession(fl.map(function (x) { return { t: x.t, id: x.id }; }), '收藏专项练习', 'fav');
+        break;
+      }
+
+      /* 设置 */
+      case 'theme': DB.settings.theme = v; saveNow(); applyTheme(); render(); break;
+      case 'theme-quick': {
+        var curTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        DB.settings.theme = curTheme; saveNow(); applyTheme();
+        toast(curTheme === 'dark' ? '已切换到深色模式' : '已切换到浅色模式');
+        render(); break;
+      }
+      case 'toggle-lenient': DB.settings.lenient = !DB.settings.lenient; saveNow(); render(); break;
+      case 'export': exportData(); break;
+      case 'import': triggerImport(); break;
+      case 'clear-all': {
+        confirmBox({
+          title: '清空全部学习数据？',
+          text: '将删除答题记录、错题本、疑难题本、收藏、掌握状态、自主作答与考试成绩。<br><b>内置 ' + TOTALQ + ' 道题库不会受影响。</b>',
+          actions: [
+            { t: '确认清空', cls: 'btn danger', act: function () { DB = blankDB(); saveNow(); applyTheme(); toast('学习数据已清空'); go('#/home'); render(); } },
+            { t: '取消', cls: 'btn ghost' }
+          ]
+        });
+        break;
+      }
+    }
+  });
+
+  /* 输入事件 */
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (el.hasAttribute && el.hasAttribute('data-blank') && S.sess) {
+      S.sess.vals[+el.getAttribute('data-blank')] = el.value;
+    } else if (el.hasAttribute && el.hasAttribute('data-eblank') && S.exam) {
+      var obj = S.exam.answers[S.exam.i];
+      if (!Array.isArray(obj)) obj = [];
+      obj[+el.getAttribute('data-eblank')] = el.value;
+      S.exam.answers[S.exam.i] = obj;
+      var navs = document.querySelectorAll('.navcell');
+      var cur = navs[S.exam.i];
+      if (cur) cur.classList.add('done');
+    } else if (el.hasAttribute && el.hasAttribute('data-essay')) {
+      DB.essayText[el.getAttribute('data-essay')] = el.value;
+      save();
+      var hint = $('#saveHint');
+      if (hint) { hint.textContent = '已保存 ' + new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }); }
+    }
+  });
+
+  window.addEventListener('hashchange', function () {
+    closeModal();
+    if (S.exam && !S.exam.submitted && currentRoute() !== 'exam') {
+      if (examTimerId) { clearInterval(examTimerId); examTimerId = null; }
+    }
+    render();
+  });
+}
+
+/* ---- 数据导入导出 ---- */
+function exportData() {
+  var out = { app: 'maogai-bank', v: 1, exportedAt: new Date().toISOString(), data: DB };
+  var str = JSON.stringify(out, null, 2);
+  var blob = new Blob([str], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  var d = new Date();
+  a.href = url;
+  a.download = '毛概题库学习数据_' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+  toast('数据已导出为 JSON 文件');
+}
+
+function triggerImport() {
+  var input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json,application/json';
+  input.onchange = function () {
+    var f = input.files && input.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var obj = JSON.parse(String(reader.result));
+        var data = obj && obj.data ? obj.data : obj;
+        if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('格式不正确');
+        var known = ['stats', 'wrong', 'hard', 'fav', 'mastery', 'exams', 'recent', 'settings', 'essayText', 'okQ'];
+        var hit = known.filter(function (k) { return data[k] !== undefined; });
+        if (!hit.length) throw new Error('不是本应用导出的数据文件');
+        confirmBox({
+          title: '导入数据？',
+          text: '将用文件中的学习记录<b>覆盖</b>当前数据（题库不受影响）。',
+          actions: [
+            {
+              t: '确认导入', cls: 'btn', act: function () {
+                var base = blankDB();
+                Object.keys(base).forEach(function (k) { if (data[k] !== undefined) base[k] = data[k]; });
+                if (!base.mastery || !base.mastery.d) base.mastery = { d: {}, l: {} };
+                if (!base.mastery.l) base.mastery.l = {};
+                ['sessions', 'answered', 'correct', 'hardSessions', 'hardAnswered', 'hardCorrect'].forEach(function (k) {
+                  if (typeof base.stats[k] !== 'number') base.stats[k] = 0;
+                });
+                DB = base;
+                saveNow(); applyTheme(); toast('数据导入成功'); go('#/home'); render();
+              }
+            },
+            { t: '取消', cls: 'btn ghost' }
+          ]
+        });
+      } catch (err) {
+        alertBox('导入失败', '文件格式不正确：' + esc(err.message) + '<br><span class="small muted">请选择由本应用「导出数据」生成的 JSON 文件。</span>');
+      }
+    };
+    reader.readAsText(f);
+  };
+  input.click();
+}
+
+/* ============================ 16. 启动 ============================ */
+function boot() {
+  DB = loadDB();
+  applyTheme();
+  bindEvents();
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onChg = function () { if (DB.settings.theme === 'auto') applyTheme(); };
+    if (mq.addEventListener) mq.addEventListener('change', onChg);
+  }
+  if (!location.hash) location.hash = '#/home';
+  render();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+
+</script>
+</body>
+</html>
